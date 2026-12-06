@@ -1,6 +1,6 @@
 // 오프라인 실행용: 게임 파일을 기기에 저장해 두고, 인터넷이 없으면 저장본을 씀.
 // 게임을 고친 뒤 다시 올릴 때는 VERSION 숫자를 올려야 폰에 새 버전이 받아짐.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'mossblade-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];

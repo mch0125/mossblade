@@ -983,7 +983,7 @@ function update(dt) {
   if (G.shake > 0) G.shake -= dt;
   updParts(dt);
   if (G.state === 'dying') {
-    G.dieT -= dt; G.p.dir = [0, 2, 1, 3][Math.floor(G.dieT * 10) % 4];
+    G.dieT -= dt; G.p.dir = [0, 2, 1, 3][Math.floor(Math.max(0, G.dieT) * 10) % 4];
     if (G.dieT <= 0) { G.state = 'gameover'; showPanel('pOver'); }
     return;
   }
@@ -1289,9 +1289,10 @@ function frame(now) {
   let dt = (now - last) / 1000; last = now;
   if (dt > 0.1) dt = 0.1;
   acc += dt;
+  // 한 프레임에서 오류가 나도 루프가 멈추지 않도록 다음 프레임을 먼저 예약
+  requestAnimationFrame(frame);
   while (acc >= STEP) { update(STEP); acc -= STEP; input.aP = input.bP = false; }
   render();
-  requestAnimationFrame(frame);
 }
 
 // =====================================================================

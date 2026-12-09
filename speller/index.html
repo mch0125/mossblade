@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>맞춤법 용사 모험</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:#fdf3d8;color:#3a2e1f;user-select:none}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding:12px;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:#ff8a3d;color:#fff;font-size:22px;font-weight:800;padding:14px 26px;border-radius:18px;box-shadow:0 5px 0 #c9631b;margin:6px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c9631b}
+.btn.sub{background:#8a9bd8;box-shadow:0 5px 0 #5f70b0}
+.btn.green{background:#4cb86a;box-shadow:0 5px 0 #2f8a49}
+.center{text-align:center}
+h1{font-size:38px;margin:18px 0 4px}
+.big{font-size:80px;line-height:1.1}
+.heroes button{font-size:44px;background:#fff;border-radius:16px;padding:6px 12px;margin:4px;border:4px solid transparent}
+.heroes button.on{border-color:#ff8a3d;background:#fff0dc}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:800;padding:4px 6px}
+.icon{background:#fff;border-radius:50%;width:44px;height:44px;font-size:22px}
+.stage{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:14px;margin:8px 0;width:100%;text-align:left;box-shadow:0 4px 0 #e6d6a8}
+.stage.lock{opacity:.45}
+.stage .em{font-size:44px}
+.stage b{font-size:20px;display:block}
+.stage small{font-size:15px;color:#8a7a5c}
+.stars{font-size:22px;margin-left:auto;white-space:nowrap}
+.stickers{background:#fff;border-radius:18px;padding:10px;font-size:34px;min-height:56px;margin-top:8px}
+.arena{border-radius:24px;padding:14px;margin:6px 0;position:relative;overflow:hidden;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.fighters{display:flex;justify-content:space-between;align-items:flex-end;padding:0 10px}
+.fighters .f{font-size:72px;line-height:1;transition:transform .2s}
+.hpbar{height:16px;background:rgba(0,0,0,.3);border-radius:10px;overflow:hidden;margin-top:8px}
+.hpbar i{display:block;height:100%;background:#ff4d5e;transition:width .4s}
+.mname{font-size:15px;font-weight:700;text-align:right}
+.attack .hero{animation:atk .45s}
+.attack .mon{animation:shake .45s}
+.hurt .hero{animation:shake .45s}
+.hurt .mon{animation:atkl .45s}
+@keyframes atk{40%{transform:translateX(120px) scale(1.2)}}
+@keyframes atkl{40%{transform:translateX(-90px) scale(1.2)}}
+@keyframes shake{20%{transform:translateX(-10px) rotate(-8deg)}40%{transform:translateX(10px) rotate(8deg)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.card{background:#fff;border-radius:22px;padding:18px;margin-top:6px;box-shadow:0 4px 0 #e6d6a8}
+.tag{display:inline-block;background:#ffe08a;border-radius:10px;font-size:15px;font-weight:800;padding:2px 10px;margin-bottom:6px}
+.sent{font-size:28px;font-weight:800;line-height:1.5;word-break:keep-all;min-height:84px}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid #ff8a3d;color:#ff8a3d;text-align:center}
+.blank.right{color:#2f8a49;border-color:#2f8a49}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.opt{background:#eef3ff;border-radius:16px;font-size:26px;font-weight:800;padding:16px;box-shadow:0 4px 0 #c5d1f2;color:#3a2e1f}
+.opt:active{transform:translateY(2px)}
+.opt.good{background:#b9f0c7;box-shadow:0 4px 0 #5fbf7b}
+.opt.bad{background:#ffc9ce;box-shadow:0 4px 0 #e58b94}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{background:#eef3ff;border-radius:14px;font-size:26px;font-weight:800;padding:12px 14px;box-shadow:0 4px 0 #c5d1f2;color:#3a2e1f}
+.chip.good{background:#b9f0c7;box-shadow:0 4px 0 #5fbf7b}
+.chip.bad{background:#ffc9ce;text-decoration:line-through;box-shadow:0 4px 0 #e58b94}
+.fb{margin-top:12px;border-radius:18px;padding:14px;font-size:20px;line-height:1.5;word-break:keep-all}
+.fb.ok{background:#e1f8e7}
+.fb.no{background:#fff0e0}
+.fb b{font-size:24px}
+.rev{background:#fff;border-radius:16px;padding:10px 14px;margin:6px 0;font-size:20px;text-align:left}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="questions.js"></script>
+<script>
+(function(){
+'use strict';
+var SAVE_KEY='speller_v1', PER_STAGE=8, MAX_HP=3;
+var STAGES=[
+ {name:'속삭이는 숲',bg:'linear-gradient(#9bd68a,#5aa86a)',mon:'🐛',boss:'글자 갉아먹는 벌레',sticker:'🍄'},
+ {name:'반짝 바다',bg:'linear-gradient(#6ec3ea,#2f7fc0)',mon:'🦀',boss:'받침 훔치는 게',sticker:'🐚'},
+ {name:'구름 마을',bg:'linear-gradient(#b7a8f0,#7d6ccf)',mon:'👻',boss:'헷갈림 유령',sticker:'☁️'},
+ {name:'별빛 우주',bg:'linear-gradient(#4a4aa8,#171747)',mon:'👾',boss:'틀린글자 외계인',sticker:'⭐'},
+ {name:'용의 성',bg:'linear-gradient(#f4a261,#d9582b)',mon:'🐉',boss:'맞춤법 대마왕',sticker:'👑'}
+];
+var HEROES=['🐰','🐱','🐻','🦊'];
+
+var save=loadSave();
+function loadSave(){
+  var d={hero:'🐰',stars:{},sound:true};
+  try{var s=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');for(var k in s)d[k]=s[k];}catch(e){}
+  return d;
+}
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
+
+/* ---------- 소리 ---------- */
+var ac;
+function tone(f,d,type,at,v){
+  if(!save.sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(at||0);
+    o.type=type||'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(v||0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);
+  }catch(e){}
+}
+function sfxOk(){tone(660,.12,'triangle',0);tone(880,.2,'triangle',.1);}
+function sfxBad(){tone(220,.25,'sawtooth',0,.08);tone(165,.3,'sawtooth',.15,.08);}
+function sfxWin(){[523,659,784,1047].forEach(function(f,i){tone(f,.25,'triangle',i*.14);});}
+function sfxLose(){[392,330,262].forEach(function(f,i){tone(f,.3,'sine',i*.2);});}
+function say(t){
+  if(!save.sound||!window.speechSynthesis)return;
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u);}catch(e){}
+}
+
+/* ---------- 유틸 ---------- */
+var $app=document.getElementById('app');
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function hearts(n){var s='';for(var i=0;i<MAX_HP;i++)s+=i<n?'❤️':'🤍';return s;}
+function starsStr(n){return '⭐'.repeat(n)+'☆'.repeat(3-n);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fullSentence(q){
+  if(q.t==='c')return q.s.replace('___',q.opts[0]);
+  return q.words.map(function(w,i){return i===q.bad?q.fix:w;}).join(' ');
+}
+function stageUnlocked(i){return i===0||(save.stars[i-1]||0)>0;}
+
+/* ---------- 문제 뽑기 (스테이지끼리 겹치지 않게) ---------- */
+var deckC=[],deckF=[];
+function drawQuestions(){
+  var C=QUESTIONS.filter(function(q){return q.t==='c';}),F=QUESTIONS.filter(function(q){return q.t==='f';});
+  var nf=2,nc=PER_STAGE-nf,out=[];
+  if(deckC.length<nc)deckC=shuffle(C);
+  if(deckF.length<nf)deckF=shuffle(F);
+  out=deckC.splice(0,nc).concat(deckF.splice(0,nf));
+  return shuffle(out);
+}
+
+/* ---------- 화면: 시작 ---------- */
+function screenTitle(){
+  $app.innerHTML=
+   '<div class="center"><div class="big pop">'+save.hero+'⚔️</div>'+
+   '<h1>맞춤법 용사 모험</h1><p style="font-size:20px;margin:0">글자 몬스터를 물리치자!</p>'+
+   '<p style="margin:18px 0 4px;font-size:18px">내 용사를 골라요</p>'+
+   '<div class="heroes">'+HEROES.map(function(h){return '<button data-h="'+h+'" class="'+(h===save.hero?'on':'')+'">'+h+'</button>';}).join('')+'</div>'+
+   '<button class="btn" id="go">모험 시작 ▶</button>'+
+   '<div><button class="icon" id="snd" title="소리">'+(save.sound?'🔊':'🔇')+'</button></div></div>';
+  $app.querySelectorAll('.heroes button').forEach(function(b){b.onclick=function(){save.hero=b.dataset.h;persist();screenTitle();};});
+  document.getElementById('go').onclick=screenMap;
+  document.getElementById('snd').onclick=function(){save.sound=!save.sound;persist();screenTitle();};
+}
+
+/* ---------- 화면: 지도 ---------- */
+function screenMap(){
+  var h='<div class="top"><button class="icon" id="back">🏠</button><span>모험 지도</span><span></span></div>';
+  STAGES.forEach(function(s,i){
+    var ok=stageUnlocked(i),st=save.stars[i]||0;
+    h+='<button class="stage '+(ok?'':'lock')+'" data-i="'+i+'"><span class="em">'+(ok?s.mon:'🔒')+'</span><span><b>'+(i+1)+'. '+s.name+'</b><small>'+(ok?'대마왕 '+s.boss:'앞 스테이지를 먼저 깨요')+'</small></span><span class="stars">'+(st?starsStr(st):'')+'</span></button>';
+  });
+  var st=STAGES.filter(function(s,i){return (save.stars[i]||0)>0;}).map(function(s){return s.sticker;}).join(' ');
+  h+='<div class="stickers">🎖️ 내 스티커: '+(st||'<small style="font-size:16px;color:#8a7a5c">아직 없어요</small>')+'</div>';
+  $app.innerHTML=h;
+  document.getElementById('back').onclick=screenTitle;
+  $app.querySelectorAll('.stage').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(stageUnlocked(i))startStage(i);};});
+}
+
+/* ---------- 게임 ---------- */
+var g=null;
+function startStage(i){
+  var qs=drawQuestions();
+  g={stage:i,queue:qs,total:qs.length,done:0,hp:MAX_HP,missed:[],cur:null,answered:false,opts:null};
+  screenPlay();
+  nextQ();
+}
+function screenPlay(){
+  var S=STAGES[g.stage];
+  $app.innerHTML=
+   '<div class="top"><button class="icon" id="quit">✖</button><span id="hearts"></span><button class="icon" id="snd">'+(save.sound?'🔊':'🔇')+'</button></div>'+
+   '<div class="arena" id="arena" style="background:'+S.bg+'">'+
+     '<div class="fighters"><span class="f hero">'+save.hero+'</span><span class="f mon">'+S.mon+'</span></div>'+
+     '<div class="hpbar"><i id="mhp" style="width:100%"></i></div>'+
+     '<div class="mname">'+S.boss+'</div></div>'+
+   '<div class="card" id="q"></div><div id="fbwrap"></div>';
+  document.getElementById('quit').onclick=function(){if(confirm('모험을 그만할까요?'))screenMap();};
+  document.getElementById('snd').onclick=function(){save.sound=!save.sound;persist();this.textContent=save.sound?'🔊':'🔇';};
+  updateHud();
+}
+function updateHud(){
+  document.getElementById('hearts').textContent=hearts(g.hp);
+  document.getElementById('mhp').style.width=((g.total-g.done)/g.total*100)+'%';
+}
+function anim(cls){
+  var a=document.getElementById('arena');a.classList.remove('attack','hurt');void a.offsetWidth;a.classList.add(cls);
+}
+function nextQ(){
+  document.getElementById('fbwrap').innerHTML='';
+  g.cur=g.queue.shift();g.answered=false;
+  var q=g.cur,h='<span class="tag">'+(g.done+1)+' / '+g.total+(q.retry?' · 다시 도전!':'')+'</span>';
+  if(q.t==='c'){
+    g.opts=shuffle(q.opts.map(function(o,i){return {o:o,right:i===0};}));
+    h+='<div class="sent" id="sent">'+esc(q.s).replace('___','<span class="blank" id="bl">&nbsp;?&nbsp;</span>')+'</div><div class="opts">'+
+       g.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o.o)+'</button>';}).join('')+'</div>';
+  }else{
+    h+='<div class="sent" style="min-height:0;font-size:22px">👀 틀리게 쓴 낱말을 찾아 눌러요!</div><div class="chips">'+
+       q.words.map(function(w,i){return '<button class="chip" data-i="'+i+'">'+esc(w)+'</button>';}).join('')+'</div>';
+  }
+  var box=document.getElementById('q');box.innerHTML=h;
+  box.querySelectorAll('.opt,.chip').forEach(function(b){b.onclick=function(){answer(+b.dataset.i);};});
+}
+function answer(i){
+  if(g.answered)return;g.answered=true;
+  var q=g.cur,ok,box=document.getElementById('q');
+  if(q.t==='c'){
+    ok=g.opts[i].right;
+    box.querySelectorAll('.opt').forEach(function(b,k){
+      b.disabled=true;
+      if(g.opts[k].right)b.classList.add('good');
+      else if(k===i)b.classList.add('bad');
+    });
+    var bl=document.getElementById('bl');bl.textContent=q.opts[0];bl.classList.add('right');
+  }else{
+    ok=(i===q.bad);
+    box.querySelectorAll('.chip').forEach(function(b,k){
+      b.disabled=true;
+      if(k===q.bad){b.classList.add(ok?'good':'bad');if(ok)b.textContent=q.fix;}
+      else if(k===i)b.classList.add('bad');
+    });
+    if(!ok){
+      var fx=document.createElement('div');fx.className='fb ok';fx.style.marginTop='8px';
+      fx.innerHTML='👉 맞게 쓰면 <b>'+esc(q.fix)+'</b>';box.appendChild(fx);
+    }
+  }
+  var full=fullSentence(q);
+  if(ok){
+    g.done++;sfxOk();anim('attack');
+  }else{
+    g.hp--;sfxBad();anim('hurt');
+    g.missed.push(full);
+    var again=Object.assign({},q,{retry:true});
+    g.queue.splice(Math.min(2,g.queue.length),0,again);
+  }
+  updateHud();
+  say(full);
+  var last=ok&&g.queue.length===0, dead=g.hp<=0;
+  var btn=dead?'결과 보기 ▶':(last?'승리! ▶':'다음 ▶');
+  document.getElementById('fbwrap').innerHTML=
+    '<div class="fb '+(ok?'ok':'no')+' pop"><b>'+(ok?'🎉 맞았어요! 공격 성공!':'💥 아쉬워요! 하트가 줄었어요')+'</b><br>'+esc(q.why)+
+    '<div style="margin-top:6px"><button class="icon" id="again" title="다시 듣기">🔊</button></div></div>'+
+    '<div class="center"><button class="btn green" id="nx">'+btn+'</button></div>';
+  document.getElementById('again').onclick=function(){say(full);};
+  document.getElementById('nx').onclick=function(){
+    if(dead)screenResult(false);else if(last)screenResult(true);else nextQ();
+  };
+}
+
+/* ---------- 결과 ---------- */
+function screenResult(win){
+  var S=STAGES[g.stage],stars=win?Math.max(1,g.hp):0,i=g.stage;
+  if(win){if(stars>(save.stars[i]||0)){save.stars[i]=stars;persist();}sfxWin();}else sfxLose();
+  var uniq=g.missed.filter(function(s,k,a){return a.indexOf(s)===k;});
+  var h='<div class="center"><div class="big pop">'+(win?'🏆':'😵')+'</div><h1>'+(win?'스테이지 클리어!':'힘이 다 떨어졌어요')+'</h1>'+
+    (win?'<div style="font-size:44px">'+starsStr(stars)+'</div><p style="font-size:22px">새 스티커 '+S.sticker+' 획득!</p>':'<p style="font-size:20px">괜찮아요, 틀린 문제를 읽어 보고 다시 도전해요!</p>')+
+    (uniq.length?'<h3>📒 헷갈렸던 문장 복습</h3>'+uniq.map(function(s){return '<div class="rev">✅ '+esc(s)+'</div>';}).join(''):'<p style="font-size:20px">하나도 안 틀렸어요! 대단해요 👏</p>')+
+    '<div>'+(win&&i<STAGES.length-1?'<button class="btn green" id="nxt">다음 스테이지 ▶</button>':'')+
+    '<button class="btn" id="re">다시 하기</button><button class="btn sub" id="mp">지도</button></div></div>';
+  $app.innerHTML=h;
+  var n=document.getElementById('nxt');if(n)n.onclick=function(){startStage(i+1);};
+  document.getElementById('re').onclick=function(){startStage(i);};
+  document.getElementById('mp').onclick=screenMap;
+  if(uniq.length)say(uniq[0]);
+}
+
+window.__speller={screenTitle:screenTitle};
+screenTitle();
+})();
+</script>
+</body>
+</html>

@@ -33,6 +33,9 @@ export function createAudio() {
 
   const sounds = {
     step: () => burst(0.08, 0.25, 500),
+    swing: () => burst(0.15, 0.3, 2500),
+    hit: () => { burst(0.2, 0.4, 1800); tone(500, 0.35, 'triangle', 0.35, 120); },
+    respawn: () => tone(70, 0.8, 'sawtooth', 0.15, 45),
     creak: () => tone(140, 0.7, 'sawtooth', 0.12, 90),
     key: () => { tone(880, 0.15, 'triangle', 0.3); setTimeout(() => ctx && tone(1320, 0.25, 'triangle', 0.3), 100); },
     heartbeat: () => { tone(55, 0.12, 'sine', 0.6); setTimeout(() => ctx && tone(50, 0.12, 'sine', 0.5), 160); },

@@ -1,12 +1,14 @@
-export function createInput(joyEl, knobEl, interactBtn) {
+export function createInput(joyEl, knobEl, interactBtn, attackBtn) {
   const keys = new Set();
-  let joy = { dx: 0, dy: 0 }, joyId = null, handlers = [];
+  let joy = { dx: 0, dy: 0 }, joyId = null, handlers = [], atkHandlers = [];
   const fire = () => handlers.forEach((f) => f());
+  const fireAtk = () => atkHandlers.forEach((f) => f());
 
   addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
     if ((k === 'e' || k === ' ') && !e.repeat) fire();
+    if ((k === 'f' || k === 'j') && !e.repeat) fireAtk();
     keys.add(k);
   });
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
@@ -26,6 +28,7 @@ export function createInput(joyEl, knobEl, interactBtn) {
   joyEl.addEventListener('pointerup', endJoy);
   joyEl.addEventListener('pointercancel', endJoy);
   interactBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); fire(); });
+  attackBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); fireAtk(); });
 
   return {
     read() {
@@ -39,5 +42,6 @@ export function createInput(joyEl, knobEl, interactBtn) {
       return { dx: Math.abs(dx) < 0.15 ? 0 : dx, dy: Math.abs(dy) < 0.15 ? 0 : dy };
     },
     onInteract(fn) { handlers.push(fn); },
+    onAttack(fn) { atkHandlers.push(fn); },
   };
 }

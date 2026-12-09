@@ -10,6 +10,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #joy { position: fixed; left: 24px; bottom: 24px; width: 130px; height: 130px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); }
 #knob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(255,255,255,.3); }
 #act { position: fixed; right: 28px; bottom: 36px; width: 96px; height: 96px; border-radius: 50%; border: 2px solid #c9a24a; background: rgba(201,162,74,.2); font-size: 20px; }
+#atk { position: fixed; right: 140px; bottom: 28px; width: 96px; height: 96px; border-radius: 50%; border: 2px solid #e06a6a; background: rgba(224,106,106,.2); font-size: 16px; }
 .touch-only { display: none; }
 @media (pointer: coarse) { .touch-only { display: block; } }
 .screen { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; background: rgba(0,0,0,.82); padding: 20px; }

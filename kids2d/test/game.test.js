@@ -79,3 +79,73 @@ test('hiding blocks movement until unhide', () => {
   interact(g);
   assert.equal(g.player.hiding, false);
 });
+
+import { attack } from '../js/game.js';
+
+function stage(g, dx, dy) { // 플레이어를 오른쪽(facing 0)으로 보게 두고, 인형을 상대 위치에 둔다
+  at(g, { x: 15 * 32 + 16, y: 11 * 32 + 16 });
+  g.player.facing = 0;
+  g.enemy.x = g.player.x + dx; g.enemy.y = g.player.y + dy;
+}
+
+test('attack makes a nearby enemy in front vanish', () => {
+  const g = createGame('normal', rng);
+  stage(g, 30, 0);
+  attack(g);
+  assert.equal(g.enemy.state, 'gone');
+  assert.ok(g.events.some((e) => e.type === 'hit'));
+});
+
+test('attack misses behind or out of range', () => {
+  for (const [dx, dy] of [[-30, 0], [90, 0]]) {
+    const g = createGame('normal', rng);
+    stage(g, dx, dy);
+    attack(g);
+    assert.notEqual(g.enemy.state, 'gone');
+    assert.ok(g.events.some((e) => e.type === 'swing'));
+  }
+});
+
+test('attack has a cooldown', () => {
+  const g = createGame('normal', rng);
+  stage(g, 200, 0);
+  attack(g); attack(g);
+  assert.equal(g.events.filter((e) => e.type === 'swing').length, 1);
+  updateGame(g, { dx: 0, dy: 0 }, 0.05);
+  for (let i = 0; i < 20; i++) updateGame(g, { dx: 0, dy: 0 }, 0.05);
+  g.events.length = 0;
+  attack(g);
+  assert.equal(g.events.filter((e) => e.type === 'swing').length, 1);
+});
+
+test('no attack while hiding or paused', () => {
+  const g = createGame('normal', rng);
+  stage(g, 30, 0);
+  g.player.hiding = true;
+  attack(g);
+  assert.notEqual(g.enemy.state, 'gone');
+  g.player.hiding = false; setPaused(g, true);
+  attack(g);
+  assert.notEqual(g.enemy.state, 'gone');
+});
+
+test('vanished enemy returns after the respawn time, far from the player', () => {
+  const g = createGame('normal', rng);
+  stage(g, 30, 0);
+  attack(g);
+  assert.equal(g.enemy.state, 'gone');
+  for (let i = 0; i < 20 * 5; i++) updateGame(g, { dx: 0, dy: 0 }, 0.05); // 5초
+  assert.equal(g.enemy.state, 'gone');
+  for (let i = 0; i < 20 * 10; i++) updateGame(g, { dx: 0, dy: 0 }, 0.05); // 합계 15초
+  assert.notEqual(g.enemy.state, 'gone');
+  assert.ok(g.events.some((e) => e.type === 'respawn'));
+  assert.ok(Math.hypot(g.enemy.x - g.player.x, g.enemy.y - g.player.y) > 150);
+});
+
+test('gone enemy cannot catch the player', () => {
+  const g = createGame('normal', rng);
+  stage(g, 5, 0);
+  g.enemy.state = 'gone'; g.enemy.respawn = 100;
+  updateGame(g, { dx: 0, dy: 0 }, 0.05);
+  assert.equal(g.state, 'playing');
+});

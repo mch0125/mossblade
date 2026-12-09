@@ -23,6 +23,7 @@ export function createRenderer(canvas) {
   let bg = null, bgMap = null;
   let W = 0, H = 0, dpr = 1, zoom = 1;
   let scareT = -10, shakeT = -10;
+  const poofs = [];
 
   function buildBackground(map) {
     const S = zoom * dpr;
@@ -180,7 +181,24 @@ export function createRenderer(canvas) {
       ctx.restore();
     });
     if (!pl.hiding) drawPlayer(ctx, pl);
-    drawDoll(ctx, game.enemy, time);
+    if (game.enemy.state !== 'gone') drawDoll(ctx, game.enemy, time);
+    if (game.swing > 0 && !pl.hiding) { // 방망이 휘두르는 궤적
+      const k = 1 - game.swing / 0.25;
+      ctx.save(); ctx.translate(pl.x, pl.y); ctx.rotate(pl.facing - 1.2 + k * 2.4);
+      ctx.strokeStyle = `rgba(255,255,255,${0.9 - k * 0.6})`; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(36, 0); ctx.stroke();
+      ctx.strokeStyle = '#a8743c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(26, 0); ctx.stroke();
+      ctx.restore();
+    }
+    for (let i = poofs.length - 1; i >= 0; i--) { // 인형이 사라지는 연기
+      const p = poofs[i], k = (time - p.t) / 0.7;
+      if (k >= 1) { poofs.splice(i, 1); continue; }
+      for (let j = 0; j < 7; j++) {
+        const a = j * 0.9 + p.t, rr = 4 + k * 22;
+        ctx.fillStyle = `rgba(220,215,235,${0.5 * (1 - k)})`;
+        ctx.beginPath(); ctx.arc(p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr - k * 8, 5 + k * 7, 0, 7); ctx.fill();
+      }
+    }
     ctx.restore();
 
     // 어둠 + 손전등
@@ -244,5 +262,6 @@ export function createRenderer(canvas) {
     resize, draw,
     scare(time) { scareT = time; shakeT = time; },
     shake(time) { shakeT = time; },
+    poof(x, y, time) { poofs.push({ x, y, t: time }); },
   };
 }

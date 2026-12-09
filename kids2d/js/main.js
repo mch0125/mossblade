@@ -1,4 +1,4 @@
-import { createGame, updateGame, interact, setPaused, restartAfterCaught } from './game.js';
+import { createGame, updateGame, interact, attack, setPaused, restartAfterCaught } from './game.js';
 import { createRenderer } from './render.js';
 import { createAudio } from './audio.js';
 import { createInput } from './input.js';
@@ -10,7 +10,7 @@ const show = (name) => screens.forEach((s) => $(s).classList.toggle('show', s ==
 const canvas = $('game');
 const renderer = createRenderer(canvas);
 const audio = createAudio();
-const input = createInput($('joy'), $('knob'), $('act'));
+const input = createInput($('joy'), $('knob'), $('act'), $('atk'));
 let difficulty = 'easy';
 let game = createGame(difficulty);
 let running = false; // 시작 화면/오버레이 동안 false
@@ -53,11 +53,16 @@ addEventListener('keydown', (e) => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 input.onInteract(() => { if (running) interact(game); });
+input.onAttack(() => { if (running) attack(game); });
+canvas.addEventListener('pointerdown', (e) => { if (running && e.pointerType === 'mouse') attack(game); });
 
 function consume(time) {
   for (const ev of game.events) {
     if (ev.type === 'scare') { audio.play('scare'); renderer.scare(time); }
     else if (ev.type === 'key') { audio.play('key'); $('keycount').textContent = `🔑 ${ev.count} / 3`; }
+    else if (ev.type === 'swing') audio.play('swing');
+    else if (ev.type === 'hit') { audio.play('hit'); renderer.poof(ev.x, ev.y, time); }
+    else if (ev.type === 'respawn') audio.play('respawn');
     else if (ev.type === 'hide' || ev.type === 'unhide') audio.play('creak');
     else if (ev.type === 'caught') { audio.play('caught'); renderer.shake(time); running = false; setTimeout(() => show('caught'), 600); }
     else if (ev.type === 'win') { audio.play('win'); running = false; setTimeout(() => show('won'), 400); }

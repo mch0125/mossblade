@@ -54,7 +54,7 @@ export function createRenderer(canvas) {
     const t = ROOM_TINT[roomOf(c, r)];
     g.fillStyle = t; g.fillRect(x, y, CELL, CELL);
     for (let i = 0; i < 4; i++) { // 마루 널빤지
-      g.fillStyle = `rgba(${hs > 0.5 ? '255,235,200' : '0,0,0'},${0.03 + hash(c * 4 + i, r) * 0.05})`;
+      g.fillStyle = `rgba(${hs > 0.5 ? '255,235,200' : '0,0,0'},${0.02 + hash(c * 4 + i, r) * 0.025})`;
       g.fillRect(x, y + i * 8, CELL, 8);
       g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x, y + i * 8, CELL, 0.8);
     }

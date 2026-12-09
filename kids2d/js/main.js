@@ -47,7 +47,10 @@ $('retry').addEventListener('click', () => { restartAfterCaught(game); show(null
 $('pause').addEventListener('click', () => pause(true));
 $('resume').addEventListener('click', () => pause(false));
 $('quit').addEventListener('click', () => { audio.resume(); running = false; show('start'); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') pause(running); });
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (running) pause(true); else if ($('paused').classList.contains('show')) pause(false);
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 input.onInteract(() => { if (running) interact(game); });
 

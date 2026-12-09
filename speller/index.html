@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>맞춤법 용사 모험</title>
+<meta name="claude:search" content="한글 맞춤법을 몬스터와 싸우며 익히는 어린이용 퀴즈 게임입니다. 문장의 빈칸에 맞는 낱말을 고르거나 틀리게 쓴 낱말을 찾아 눌러 몬스터를 물리칩니다. 밝고 큰 글씨의 모험 RPG 느낌이며 스테이지 5개와 별, 스티커 보상이 있습니다. 맞춤법 게임, 받아쓰기 연습, 초등 국어 퀴즈라고도 부릅니다.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:#fdf3d8;color:#3a2e1f;user-select:none}
@@ -177,7 +178,7 @@ function screenPlay(){
      '<div class="hpbar"><i id="mhp" style="width:100%"></i></div>'+
      '<div class="mname">'+S.boss+'</div></div>'+
    '<div class="card" id="q"></div><div id="fbwrap"></div>';
-  document.getElementById('quit').onclick=function(){if(confirm('모험을 그만할까요?'))screenMap();};
+  document.getElementById('quit').onclick=function(){screenMap();};
   document.getElementById('snd').onclick=function(){save.sound=!save.sound;persist();this.textContent=save.sound?'🔊':'🔇';};
   updateHud();
 }

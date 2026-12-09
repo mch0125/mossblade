@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>조용히 — 소리 숨바꼭질 공포게임</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+  html,body{margin:0;height:100%;background:#000;color:#ddd;font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow:hidden}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .layer{position:fixed;inset:0;pointer-events:none}
+  #vig{background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+  #chase{background:radial-gradient(ellipse at center,transparent 35%,rgba(160,0,0,.55) 100%);opacity:0;transition:opacity .4s}
+  #chase.on{opacity:1;animation:pulse .7s infinite alternate}
+  @keyframes pulse{to{opacity:.55}}
+  #hideov{background:linear-gradient(#000 0 38%,transparent 38% 52%,#000 52% 100%);opacity:0;transition:opacity .25s}
+  #hideov.on{opacity:.96}
+  #hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:14px;font-size:18px;text-shadow:0 0 6px #000;letter-spacing:.04em}
+  #noise{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:120px;font-size:11px;color:#9a9a9a;text-align:right}
+  #noise .bar{height:6px;background:#1a1a1a;border:1px solid #333;margin-top:4px}
+  #noise .fill{height:100%;width:0;background:#6a8;transition:width .1s,background .1s}
+  #prompt{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);font-size:18px;color:#f0e4c0;text-shadow:0 0 8px #000;opacity:0;transition:opacity .15s;white-space:nowrap}
+  #prompt.on{opacity:1}
+  #toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);max-width:86vw;text-align:center;font-size:17px;line-height:1.5;color:#e8e0cc;text-shadow:0 0 8px #000;opacity:0;transition:opacity .6s}
+  #toast.on{opacity:1}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,.88);padding:24px;z-index:20;touch-action:auto}
+  .screen.on{display:flex}
+  .screen h1{font-size:clamp(30px,6vw,56px);margin:0 0 8px;font-weight:700;letter-spacing:.2em;color:#c9c2b0}
+  .screen h2{font-size:clamp(26px,5vw,44px);margin:0 0 14px;color:#b33}
+  .screen p{max-width:560px;line-height:1.75;color:#a9a9a9;margin:6px 0;font-size:15px}
+  .screen button{margin-top:22px;padding:14px 38px;font-size:19px;color:#e8e0cc;background:#1c1414;border:1px solid #6a3a3a;border-radius:4px;cursor:pointer;touch-action:auto}
+  .screen button:active{background:#3a1a1a}
+  .keys{display:grid;grid-template-columns:auto auto;gap:4px 16px;margin-top:14px;font-size:14px;color:#888;text-align:left}
+  .keys b{color:#cbbf9a;font-weight:600}
+  /* 터치 UI */
+  #touch{display:none}
+  body.touch #touch{display:block}
+  body.touch .kbhint{display:none}
+  #joyZone{position:fixed;left:0;bottom:0;width:42%;height:62%;z-index:5}
+  #lookZone{position:fixed;right:0;top:0;width:58%;height:100%;z-index:4}
+  #joyBase,#joyKnob{position:fixed;display:none;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:6}
+  #joyBase{width:110px;height:110px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05)}
+  #joyKnob{width:48px;height:48px;background:rgba(255,255,255,.3)}
+  .tbtn{position:fixed;z-index:7;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(20,20,20,.55);color:#ddd;display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center;line-height:1.2;touch-action:none}
+  .tbtn.on{background:rgba(160,140,70,.55);border-color:#e8d9a0}
+  #btnAct{right:max(18px,env(safe-area-inset-right));bottom:26px;width:84px;height:84px;font-size:15px}
+  #btnRun{right:122px;bottom:20px;width:64px;height:64px}
+  #btnCrouch{right:46px;bottom:124px;width:64px;height:64px}
+  #port{display:none;position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#777;z-index:25;pointer-events:none}
+  @media (orientation:portrait){body.touch #port{display:block}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="layer" id="vig"></div>
+<div class="layer" id="chase"></div>
+<div class="layer" id="hideov"></div>
+<div id="hud">🗝 <span id="keyc">0</span>/3</div>
+<div id="noise"><span id="noiseTxt">소음</span><div class="bar"><div class="fill" id="noiseFill"></div></div></div>
+<div id="prompt"></div>
+<div id="toast"></div>
+
+<div id="touch">
+  <div id="lookZone"></div><div id="joyZone"></div>
+  <div id="joyBase"></div><div id="joyKnob"></div>
+  <div class="tbtn" id="btnCrouch">웅크리기</div>
+  <div class="tbtn" id="btnRun">달리기</div>
+  <div class="tbtn" id="btnAct">상호작용</div>
+</div>
+<div id="port">가로 모드로 돌리면 더 편해요</div>
+
+<div class="screen on" id="title">
+  <h1>조 용 히</h1>
+  <p>낯선 집에서 깨어났습니다. 어딘가에 할머니가 있습니다.<br>발소리, 문소리, 숨소리까지 모두 들립니다.</p>
+  <p><b>열쇠 3개</b>를 찾아 <b>오른쪽 끝의 붉은 문</b>으로 탈출하세요.<br>달리면 소리가 크게 납니다. 웅크리면 조용합니다. 위험하면 옷장에 숨으세요.</p>
+  <div class="keys kbhint"><b>WASD</b><span>이동</span><b>마우스</b><span>시점</span><b>Shift</b><span>달리기(소음 큼)</span><b>C</b><span>웅크리기(조용)</span><b>E</b><span>문·옷장·출구</span></div>
+  <button id="startBtn">시작</button>
+  <p style="font-size:12px;color:#666;margin-top:18px">🎧 이어폰을 끼면 소리로 방향을 알 수 있습니다</p>
+</div>
+<div class="screen" id="paused"><h2 style="color:#c9c2b0">일시정지</h2><p>화면을 눌러 계속하세요</p><button id="resumeBtn">계속</button></div>
+<div class="screen" id="caught"><h2>잡혔습니다</h2><p>시작했던 방에서 다시 깨어납니다.<br>모아둔 열쇠는 그대로입니다.</p><button id="retryBtn">다시 시작</button></div>
+<div class="screen" id="win"><h1 style="color:#9c9">탈출</h1><p>찬 공기가 얼굴에 닿습니다. 살아서 나왔습니다.</p><button id="againBtn">처음부터 다시</button></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

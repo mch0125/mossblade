@@ -33,12 +33,15 @@ export function parseMap(rows) {
   const h = rows.length;
   const w = rows[0].length;
   const solid = [];
-  const out = { w, h, solid, keys: [], hides: [], scares: [], start: null, enemyStart: null, exit: null };
+  const furn = [];
+  const out = { w, h, solid, furn, keys: [], hides: [], scares: [], start: null, enemyStart: null, exit: null };
   for (let r = 0; r < h; r++) {
     solid.push([]);
+    furn.push([]);
     for (let c = 0; c < w; c++) {
       const ch = rows[r][c];
       solid[r].push(ch === '#' || ch === 'B');
+      furn[r].push(ch === 'B');
       const p = { x: cellToWorld(c), y: cellToWorld(r) };
       if (ch === 'K') out.keys.push(p);
       else if (ch === 'H') out.hides.push(p);

@@ -59,26 +59,107 @@ function paperTex(text) {
   }, 128);
 }
 
-export function buildEntityModel({ eyes = true, color = 0xcfc7b8 } = {}) {
-  const grp = new THREE.Group();
-  const skin = new THREE.MeshLambertMaterial({ color });
-  const dark = new THREE.MeshLambertMaterial({ color: 0x15110f });
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.0, 0.26), skin); torso.position.y = 1.05; grp.add(torso);
-  const head = new THREE.Group(); head.position.set(0, 1.78, 0); grp.add(head);
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), skin); skull.scale.set(0.9, 1.25, 0.95); head.add(skull);
-  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.2, 0.02), dark); mouth.position.set(0, -0.1, 0.16); head.add(mouth);
-  if (eyes) {
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff2a1a });
-    for (const sx of [-0.06, 0.06]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), eyeMat); e.position.set(sx, 0.04, 0.155); head.add(e); }
+// ───────── 그것: 허리가 굽은 노파 (병원 환자복, 헝클어진 백발)
+let _faceTex = null, _gownTex = null;
+function faceTex() {
+  if (_faceTex) return _faceTex;
+  const c = document.createElement('canvas'); c.width = 256; c.height = 384;
+  const g = c.getContext('2d');
+  // 피부
+  const sk = g.createRadialGradient(128, 190, 20, 128, 190, 190);
+  sk.addColorStop(0, '#c9b8a2'); sk.addColorStop(0.7, '#a89480'); sk.addColorStop(1, '#6f5f50');
+  g.fillStyle = sk; g.fillRect(0, 0, 256, 384);
+  // 주름 (이마, 눈가, 볼, 팔자)
+  g.strokeStyle = 'rgba(40,28,20,.45)'; g.lineWidth = 2;
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(54, 62 + i * 13); g.quadraticCurveTo(128, 50 + i * 13 + rnd(-6, 6), 202, 62 + i * 13); g.stroke(); }
+  g.lineWidth = 1.5;
+  for (let i = 0; i < 12; i++) { const y = 250 + rnd(-10, 50), x = rnd(40, 90); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 14, y + 12, x + rnd(-6, 20), y + 34); g.stroke(); g.beginPath(); g.moveTo(256 - x, y); g.quadraticCurveTo(256 - x - 14, y + 12, 256 - x - rnd(-6, 20), y + 34); g.stroke(); }
+  g.lineWidth = 2.5; g.strokeStyle = 'rgba(30,18,12,.6)';
+  g.beginPath(); g.moveTo(88, 232); g.quadraticCurveTo(72, 290, 96, 322); g.moveTo(168, 232); g.quadraticCurveTo(184, 290, 160, 322); g.stroke();
+  // 움푹 팬 눈구멍
+  for (const ex of [92, 164]) {
+    const eg = g.createRadialGradient(ex, 150, 4, ex, 150, 44);
+    eg.addColorStop(0, 'rgba(15,8,6,.95)'); eg.addColorStop(0.6, 'rgba(30,18,14,.7)'); eg.addColorStop(1, 'rgba(30,18,14,0)');
+    g.fillStyle = eg; g.fillRect(ex - 50, 100, 100, 100);
+    g.fillStyle = '#d9d4c0'; g.beginPath(); g.ellipse(ex, 150, 19, 14, 0, 0, Math.PI * 2); g.fill();          // 흐린 흰자
+    g.strokeStyle = 'rgba(120,20,20,.55)'; g.lineWidth = 1; for (let k = 0; k < 7; k++) { const a = rnd(0, 6.28); g.beginPath(); g.moveTo(ex + Math.cos(a) * 18, 150 + Math.sin(a) * 13); g.lineTo(ex + Math.cos(a) * 8, 150 + Math.sin(a) * 6); g.stroke(); }
+    g.fillStyle = '#0a0706'; g.beginPath(); g.arc(ex + 1, 151, 5.5, 0, Math.PI * 2); g.fill();                  // 작은 동공
   }
+  // 코 그림자
+  g.fillStyle = 'rgba(40,25,18,.35)'; g.beginPath(); g.moveTo(128, 160); g.lineTo(112, 232); g.quadraticCurveTo(128, 244, 144, 232); g.closePath(); g.fill();
+  // 입: 아래로 벌어진 검은 입, 누런 이빨 몇 개
+  g.fillStyle = '#120706'; g.beginPath(); g.moveTo(92, 292); g.quadraticCurveTo(128, 280, 164, 292); g.quadraticCurveTo(170, 345, 128, 362); g.quadraticCurveTo(86, 345, 92, 292); g.fill();
+  g.fillStyle = '#b8a878'; for (const [x, y, w, h] of [[104, 288, 9, 15], [118, 286, 9, 17], [134, 286, 9, 16], [148, 289, 8, 13]]) g.fillRect(x, y, w, h);
+  g.strokeStyle = 'rgba(15,8,6,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(92, 292); g.quadraticCurveTo(128, 280, 164, 292); g.stroke();
+  // 둘레는 투명하게 녹여 머리에 붙인다
+  const m = g.createRadialGradient(128, 200, 80, 128, 200, 190);
+  m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, 256, 384);
+  _faceTex = new THREE.CanvasTexture(c); _faceTex.colorSpace = THREE.SRGBColorSpace;
+  return _faceTex;
+}
+function gownTex() {
+  if (_gownTex) return _gownTex;
+  _gownTex = canvasTex((g, s) => {
+    g.fillStyle = '#b9b6a6'; g.fillRect(0, 0, s, s);
+    g.fillStyle = 'rgba(70,95,110,.25)'; for (let y = 0; y < s; y += 22) for (let x = (y / 22 % 2) * 11; x < s; x += 22) g.fillRect(x, y, 3, 3); // 환자복 잔무늬
+    for (let i = 0; i < 22; i++) {
+      const x = rnd(0, s), y = rnd(0, s), r = rnd(12, 50);
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, i % 4 === 0 ? 'rgba(90,15,12,.55)' : 'rgba(60,45,25,.4)'); gr.addColorStop(1, 'rgba(60,45,25,0)');
+      g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    g.fillStyle = 'rgba(50,10,8,.5)'; for (let i = 0; i < 6; i++) g.fillRect(rnd(0, s), rnd(120, 200), rnd(2, 5), rnd(40, 130));
+  }, 256, 2, 1);
+  return _gownTex;
+}
+
+export function buildEntityModel({ eyes = true, color = 0xffffff } = {}) {
+  const grp = new THREE.Group();
+  const skin = new THREE.MeshLambertMaterial({ color: new THREE.Color(0xb9a58f).multiply(new THREE.Color(color)) });
+  const gown = new THREE.MeshLambertMaterial({ map: gownTex(), color, side: THREE.DoubleSide });
+  const hairM = new THREE.MeshLambertMaterial({ color: new THREE.Color(0x9c9a96).multiply(new THREE.Color(color)), side: THREE.DoubleSide });
+  const dark = new THREE.MeshLambertMaterial({ color: 0x0b0807 });
+
+  // 하체: 길게 늘어진 환자복 치마, 맨발
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.34, 0.95, 14, 1, true), gown); skirt.position.y = 0.5; grp.add(skirt);
+  for (const sx of [-1, 1]) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.04, 0.2), skin); f.position.set(sx * 0.1, 0.02, 0.08); grp.add(f); }
+
+  // 상체: 앞으로 굽은 등
+  const upper = new THREE.Group(); upper.position.y = 0.95; upper.rotation.x = 0.55; grp.add(upper);
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.62, 12), gown); torso.position.y = 0.31; upper.add(torso);
+  const shoulders = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.22), gown); shoulders.position.y = 0.64; upper.add(shoulders);
+  const hump = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), gown); hump.position.set(0, 0.62, -0.1); hump.scale.set(1, 0.8, 0.8); upper.add(hump);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.2, 8), skin); neck.position.y = 0.76; upper.add(neck);
+
+  // 머리
+  const head = new THREE.Group(); head.position.set(0, 0.93, 0.02); upper.add(head);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 12), skin); skull.scale.set(0.88, 1.2, 0.95); head.add(skull);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.27, 0.405), new THREE.MeshLambertMaterial({ map: faceTex(), color, transparent: true, depthWrite: false }));
+  face.position.set(0, -0.01, 0.158); head.add(face);
+  const capBack = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 10, Math.PI, Math.PI), hairM); capBack.scale.set(0.95, 1.3, 1.05); capBack.position.set(0, 0.0, -0.01); head.add(capBack);
+  const capTop = new THREE.Mesh(new THREE.SphereGeometry(0.188, 14, 8, 0, Math.PI * 2, 0, 1.1), hairM); capTop.scale.set(0.95, 1.3, 1.02); capTop.position.set(0, 0.01, 0); head.add(capTop);
+  for (let i = 0; i < 12; i++) {            // 얼굴 옆으로 흘러내린 헝클어진 머리카락
+    const side = i % 2 ? 1 : -1, len = rnd(0.35, 0.8);
+    const st = new THREE.Mesh(new THREE.BoxGeometry(0.012, len, 0.01), hairM);
+    st.position.set(side * rnd(0.06, 0.17), 0.12 - len / 2, rnd(0.1, 0.17)); st.rotation.z = side * rnd(0, 0.22); st.rotation.x = rnd(-0.1, 0.15); head.add(st);
+  }
+  if (eyes) {                                 // 어둠 속에서도 보이는 흐릿한 눈빛
+    const em = new THREE.MeshBasicMaterial({ color: 0xb4ae88 });
+    for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 6, 6), em); e.position.set(sx * 0.033, 0.047 - 0.01, 0.163); head.add(e); }
+  }
+
+  // 마른 팔과 갈고리처럼 굽은 손가락
   const arms = [];
   for (const sx of [-1, 1]) {
-    const a = new THREE.Group(); a.position.set(sx * 0.3, 1.5, 0);
-    const up = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.8, 0.08), skin); up.position.y = -0.4; a.add(up);
-    const lo = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.7, 0.07), skin); lo.position.y = -1.1; a.add(lo);
-    grp.add(a); arms.push(a);
+    const a = new THREE.Group(); a.position.set(sx * 0.29, 0.62, 0);
+    const up = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.5, 0.065), skin); up.position.y = -0.25; a.add(up);
+    const lo = new THREE.Group(); lo.position.y = -0.5; lo.rotation.x = -0.25; a.add(lo);
+    const fa = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.5, 0.055), skin); fa.position.y = -0.25; lo.add(fa);
+    const hand = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.03), skin); hand.position.y = -0.55; lo.add(hand);
+    for (let k = 0; k < 4; k++) { const fi = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.13, 0.012), skin); fi.position.set((k - 1.5) * 0.02, -0.66, 0.015); fi.rotation.x = -0.45; lo.add(fi); }
+    upper.add(a); arms.push(a);
   }
-  for (const sx of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.95, 0.13), skin); l.position.set(sx * 0.12, 0.48, 0); grp.add(l); }
   grp.userData = { head, arms };
   return grp;
 }
@@ -86,10 +167,10 @@ export function buildEntityModel({ eyes = true, color = 0xcfc7b8 } = {}) {
 // 볼 때마다 다른 자세 (빛이 닿는 순간 바뀐다)
 export function randomPose(model) {
   const { head, arms } = model.userData;
-  head.rotation.set(rnd(-0.35, 0.5), rnd(-0.5, 0.5), rnd(-0.7, 0.7));
-  arms[0].rotation.set(rnd(-0.3, 0.9), 0, rnd(0.05, 0.8));
-  arms[1].rotation.set(rnd(-0.3, 0.9), 0, -rnd(0.05, 0.8));
-  model.rotation.z = rnd(-0.08, 0.08);
+  head.rotation.set(-0.5 + rnd(-0.25, 0.4), rnd(-0.55, 0.55), rnd(-0.65, 0.65));
+  arms[0].rotation.set(-0.55 + rnd(-1.0, 0.25), 0, rnd(0.05, 0.5));
+  arms[1].rotation.set(-0.55 + rnd(-1.0, 0.25), 0, -rnd(0.05, 0.5));
+  model.rotation.z = rnd(-0.05, 0.05);
 }
 
 export function buildWorld(map, renderer) {

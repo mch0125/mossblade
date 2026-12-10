@@ -216,7 +216,7 @@ function startDeath() {
   setMode('dying'); S.deathT = 0; audio.phoneStop(); audio.musicBoxStop(); audio.scare(); apparitions.length = 0; world.redface.visible = false; world.shade.visible = false;
   const fx = -Math.sin(S.yaw), fz = -Math.cos(S.yaw);
   const m = world.entityModel; m.visible = true; m.position.set(S.x + fx * 0.85, 0, S.z + fz * 0.85); m.rotation.y = Math.atan2(-fx, -fz);
-  randomPose(m); m.userData.head.rotation.set(-0.2, 0, 0);
+  randomPose(m); m.userData.head.rotation.set(-0.55, 0, 0);
   S.lightOn = true; document.exitPointerLock && document.exitPointerLock();
 }
 
@@ -301,7 +301,7 @@ function updateDying(dt) {
   const m = world.entityModel;
   const dx = S.x - m.position.x, dz = S.z - m.position.z;
   m.rotation.y = Math.atan2(dx, dz);
-  camera.rotation.x += (0.12 - camera.rotation.x) * Math.min(1, dt * 6);
+  camera.rotation.x += (-0.02 - camera.rotation.x) * Math.min(1, dt * 6);
   world.flash.intensity = Math.random() < 0.5 ? 70 : 0; world.glow.intensity = 1.5;
   $('flashfx').style.opacity = String(t < 0.5 ? (Math.random() < 0.5 ? 0.8 : 0) : 0);
   $('fear').style.opacity = 1;

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>B2 — 어둠 속에서만 움직이는 것</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+  html,body{margin:0;height:100%;background:#000;color:#ddd;font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow:hidden}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .layer{position:fixed;inset:0;pointer-events:none}
+  #vig{background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.8) 100%)}
+  #fear{background:radial-gradient(ellipse at center,transparent 30%,rgba(120,0,0,.6) 100%);opacity:0;transition:opacity .3s}
+  #grain{position:fixed;inset:-50%;width:200%;height:200%;opacity:.09;pointer-events:none;animation:g .6s steps(6) infinite;mix-blend-mode:screen}
+  @keyframes g{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+  #flashfx{background:#fff;opacity:0}
+  #hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:14px;font-size:15px;text-shadow:0 0 6px #000;line-height:1.7;color:#cfc8b2}
+  #bat{width:110px;height:8px;border:1px solid #555;background:#111;margin-top:2px}
+  #batFill{height:100%;width:100%;background:#cbbf6a}
+  #prompt{position:fixed;left:50%;bottom:24%;transform:translateX(-50%);font-size:18px;color:#f0e4c0;text-shadow:0 0 8px #000;opacity:0;transition:opacity .15s;white-space:nowrap}
+  #prompt.on{opacity:1}
+  #toast{position:fixed;left:50%;top:16%;transform:translateX(-50%);max-width:86vw;text-align:center;font-size:17px;line-height:1.6;color:#e8e0cc;text-shadow:0 0 8px #000;opacity:0;transition:opacity .7s}
+  #toast.on{opacity:1}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,.9);padding:24px;z-index:20;touch-action:auto}
+  .screen.on{display:flex}
+  .screen h1{font-size:clamp(34px,7vw,64px);margin:0 0 6px;font-weight:700;letter-spacing:.3em;color:#c9c2b0}
+  .screen h2{font-size:clamp(26px,5vw,44px);margin:0 0 14px;color:#b33}
+  .screen p{max-width:580px;line-height:1.8;color:#a9a9a9;margin:6px 0;font-size:15px}
+  .screen .note{font-family:"Nanum Myeongjo",serif;color:#d8cfae;background:#1a1710;border:1px solid #3a3320;padding:22px 26px;text-align:left;white-space:pre-line;font-size:16px}
+  .screen button{margin-top:22px;padding:14px 38px;font-size:19px;color:#e8e0cc;background:#1c1414;border:1px solid #6a3a3a;border-radius:4px;cursor:pointer;touch-action:auto}
+  .screen button:active{background:#3a1a1a}
+  .keys{display:grid;grid-template-columns:auto auto;gap:4px 16px;margin-top:14px;font-size:14px;color:#888;text-align:left}
+  .keys b{color:#cbbf9a;font-weight:600}
+  #touch{display:none}
+  body.touch #touch{display:block}
+  body.touch .kbhint{display:none}
+  #joyZone{position:fixed;left:0;bottom:0;width:42%;height:62%;z-index:5}
+  #lookZone{position:fixed;right:0;top:0;width:58%;height:100%;z-index:4}
+  #joyBase,#joyKnob{position:fixed;display:none;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:6}
+  #joyBase{width:110px;height:110px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05)}
+  #joyKnob{width:48px;height:48px;background:rgba(255,255,255,.3)}
+  .tbtn{position:fixed;z-index:7;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(20,20,20,.55);color:#ddd;display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center;line-height:1.2;touch-action:none}
+  .tbtn.on{background:rgba(160,140,70,.55);border-color:#e8d9a0}
+  #btnAct{right:max(18px,env(safe-area-inset-right));bottom:26px;width:84px;height:84px;font-size:15px}
+  #btnRun{right:122px;bottom:20px;width:64px;height:64px}
+  #btnLight{right:46px;bottom:124px;width:64px;height:64px}
+  #port{display:none;position:fixed;inset:0;z-index:30;background:#000;color:#aaa;align-items:center;justify-content:center;text-align:center;padding:30px}
+  @media (orientation:portrait){body.touch #port{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="layer" id="vig"></div>
+<div class="layer" id="fear"></div>
+<canvas id="grain" width="128" height="128"></canvas>
+<div class="layer" id="flashfx"></div>
+
+<div id="hud"><div id="fuseTxt">퓨즈 0 / 3</div><div id="bat"><div id="batFill"></div></div></div>
+<div id="prompt"></div>
+<div id="toast"></div>
+
+<div id="touch">
+  <div id="lookZone"></div><div id="joyZone"></div>
+  <div id="joyBase"></div><div id="joyKnob"></div>
+  <div class="tbtn on" id="btnLight">손전등</div>
+  <div class="tbtn" id="btnRun">달리기</div>
+  <div class="tbtn" id="btnAct">조작</div>
+</div>
+<div id="port">기기를 가로로 돌려주세요.</div>
+
+<div class="screen on" id="title">
+  <h1>B2</h1>
+  <p style="color:#c9c2b0;letter-spacing:.15em">2003년 폐쇄된 요양병원 지하 2층</p>
+  <p>정전된 건물에 홀로 남았습니다.<br>배전반에 퓨즈 세 개를 끼우고 동쪽 끝 비상문을 여십시오.<br>복도에서 누군가 속삭이는 소리가 들립니다. 그쪽을 비추지 마십시오.</p>
+  <p style="color:#c33">…아니, 반대입니다. <b>비추십시오.</b></p>
+  <div class="keys kbhint">
+    <span><b>WASD</b> 이동</span><span><b>마우스</b> 시점</span>
+    <span><b>F / 좌클릭</b> 손전등</span><span><b>E</b> 줍기 · 열기</span>
+    <span><b>Shift</b> 달리기</span><span>이어폰 권장</span>
+  </div>
+  <button id="startBtn">들어간다</button>
+</div>
+<div class="screen" id="pause"><h2 style="color:#c9c2b0">잠시 멈춤</h2><button id="resumeBtn">계속</button></div>
+<div class="screen" id="noteScreen"><div class="note" id="noteText"></div><button id="noteClose">덮는다</button></div>
+<div class="screen" id="dead"><h2>…</h2><p id="deadMsg">불이 꺼진 순간을 기억하십시오.</p><button id="retryBtn">다시 깨어난다</button></div>
+<div class="screen" id="win"><h1 style="color:#9c9">탈출</h1><p>비상문 너머로 새벽 공기가 밀려듭니다.<br>뒤를 돌아보지 마십시오.<br><br>…그런데 방금, 뒤에서 누군가 숨을 쉬었습니다.</p><button id="againBtn">처음부터 다시</button></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+{
+ "id": "idiom04",
+ "theme": "market",
+ "menu": [
+  [
+   "MILK",
+   "$4"
+  ],
+  [
+   "BREAD",
+   "$3"
+  ],
+  [
+   "EGGS",
+   "$5"
+  ]
+ ],
+ "header": [
+  "미드에 자주 나오는 표현",
+  "“Don't beat yourself up” 무슨 뜻?"
+ ],
+ "beats": [
+  {
+   "scene": "wide",
+   "pre": 0.4,
+   "hold": 0.3,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I failed my driving test again."
+   },
+   "sub": {
+    "main": "I failed my driving test again.",
+    "pron": "아이 페일드 마이 드라이빙 테스트 어게인",
+    "mean": "나 운전면허 시험 또 떨어졌어"
+   }
+  },
+  {
+   "scene": "wide",
+   "pre": 0.1,
+   "hold": 0.7,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Hey, don't beat yourself up."
+   },
+   "sub": {
+    "main": "Hey, don't beat yourself up.",
+    "pron": "헤이, 돈 비트 유어셀프 업"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "pre": 0.2,
+   "hold": 0.2,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "돈 비트 유어셀프 업, 무슨 뜻일까요?"
+   },
+   "sub": {
+    "main": "“Don't beat yourself up”\n무슨 뜻일까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "countdown": 4,
+   "sub": {
+    "main": "“Don't beat yourself up”\n무슨 뜻일까요?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.4,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I would never hit myself!"
+   },
+   "sub": {
+    "main": "I would never hit myself!",
+    "pron": "아이 우드 네버 힛 마이셀프!",
+    "mean": "내가 날 왜 때려!"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "frown"
+   },
+   "pre": 0.5,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "No, I mean don't blame yourself."
+   },
+   "sub": {
+    "main": "No, I mean don't blame yourself.",
+    "pron": "노, 아이 민 돈 블레임 유어셀프",
+    "mean": "아니, 자책하지 말라고."
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.2,
+   "hold": 0.4,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "정답은 A!"
+   },
+   "sub": {
+    "main": "정답은 A!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "owl",
+    "lang": "en",
+    "text": "Don't beat yourself up."
+   },
+   "sub": {
+    "main": "Don't beat yourself up.",
+    "mean": "너무 자책하지 마"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "word",
+    "big": "beat yourself up",
+    "line1": "비트 유어셀프 업 = 자책하다",
+    "line2": "마음속으로 자신을 때리는 것"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "비트 유어셀프 업은 자책하다라는 뜻이에요"
+   },
+   "sub": {
+    "main": "beat yourself up은\n‘자책하다’라는 뜻이에요"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "badge": {
+    "ok": false,
+    "text": "직역 ‘자신을 때리지 마’ → 오해!"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "진짜로 때린다는 게 아니에요"
+   },
+   "sub": {
+    "main": "진짜로 때린다는 게\n아니에요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "badge": {
+    "ok": true,
+    "text": "실수한 친구에게 = Don't beat yourself up"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "실수한 친구를 위로할 때 써요"
+   },
+   "sub": {
+    "main": "실수한 친구를\n위로할 때 써요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "비트 유어셀프는 비츄어셀프처럼"
+   },
+   "sub": {
+    "main": "beat yourself는\n‘비츄어셀프’처럼"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "chunks": [
+     "Don't",
+     "beat yourself",
+     "up."
+    ],
+    "slow": true
+   },
+   "sub": {
+    "main": "Don't beat yourself up.",
+    "pron": "돈·비츄어셀프·업"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.2,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 해 보세요!"
+   },
+   "sub": {
+    "main": "따라 해 보세요!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.1,
+   "hold": 1.0,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Don't beat yourself up."
+   },
+   "sub": {
+    "main": "Don't beat yourself up.",
+    "pron": "돈 비츄어셀프 업"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 1.0,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Don't beat yourself up."
+   },
+   "sub": {
+    "main": "Don't beat yourself up.",
+    "pron": "돈 비츄어셀프 업"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 0.8,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Don't beat yourself up."
+   },
+   "sub": {
+    "main": "Don't beat yourself up.",
+    "pron": "돈 비츄어셀프 업"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.3,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Don't beat yourself up."
+   },
+   "sub": {
+    "main": "Don't beat yourself up.",
+    "pron": "돈 비츄어셀프 업",
+    "mean": "너무 자책하지 마"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.1,
+   "hold": 0.4,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Thanks, that helps."
+   },
+   "sub": {
+    "main": "Thanks, that helps.",
+    "pron": "땡스, 댓 헬프스",
+    "mean": "고마워, 힘이 된다"
+   }
+  },
+  {
+   "scene": "final",
+   "owl": true,
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy",
+    "owl": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.9,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 했다면 댓글에 완료!"
+   },
+   "sub": {
+    "main": "따라 했다면\n댓글에 ‘완료’!"
+   }
+  }
+ ],
+ "quiz": {
+  "title": "Q. “Don't beat yourself up” 무슨 뜻?",
+  "a": {
+   "text": "너무 자책하지 마",
+   "pron": "위로하는 말"
+  },
+  "b": {
+   "text": "스스로를 때리지 마",
+   "pron": "(직역) 너 자신을 때리지 마"
+  }
+ },
+ "answerCard": {
+  "text": "Don't beat yourself up.",
+  "pron": "돈 비트 유어셀프 업"
+ }
+}

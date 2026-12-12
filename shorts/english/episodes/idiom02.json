@@ -1,0 +1,379 @@
+{
+ "id": "idiom02",
+ "theme": "station",
+ "menu": [
+  [
+   "LINE 1",
+   "→"
+  ],
+  [
+   "LINE 2",
+   "←"
+  ],
+  [
+   "EXIT",
+   "↑"
+  ]
+ ],
+ "header": [
+  "미드에 자주 나오는 표현",
+  "“Break a leg” 무슨 뜻?"
+ ],
+ "beats": [
+  {
+   "scene": "wide",
+   "pre": 0.4,
+   "hold": 0.3,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I have a job interview today."
+   },
+   "sub": {
+    "main": "I have a job interview today.",
+    "pron": "아이 해브 어 잡 인터뷰 투데이",
+    "mean": "나 오늘 면접 있어"
+   }
+  },
+  {
+   "scene": "wide",
+   "pre": 0.1,
+   "hold": 0.7,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Oh, break a leg!"
+   },
+   "sub": {
+    "main": "Oh, break a leg!",
+    "pron": "오, 브레이크 어 레그!"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "pre": 0.2,
+   "hold": 0.2,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "브레이크 어 레그, 무슨 뜻일까요?"
+   },
+   "sub": {
+    "main": "“Break a leg”\n무슨 뜻일까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "countdown": 4,
+   "sub": {
+    "main": "“Break a leg”\n무슨 뜻일까요?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.4,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "What? You want me to get hurt?"
+   },
+   "sub": {
+    "main": "What? You want me to get hurt?",
+    "pron": "왓? 유 원트 미 투 겟 허트?",
+    "mean": "뭐? 나 다치라고?"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "frown"
+   },
+   "pre": 0.5,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "No! It means good luck!"
+   },
+   "sub": {
+    "main": "No! It means good luck!",
+    "pron": "노! 잇 민즈 굿 럭!",
+    "mean": "아니! 행운을 빈다는 뜻이야!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.2,
+   "hold": 0.4,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "정답은 A!"
+   },
+   "sub": {
+    "main": "정답은 A!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "owl",
+    "lang": "en",
+    "text": "Break a leg!"
+   },
+   "sub": {
+    "main": "Break a leg!",
+    "mean": "행운을 빌어, 잘하고 와!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "word",
+    "big": "break a leg",
+    "line1": "브레이크 어 레그 = 행운을 빌어",
+    "line2": "공연 전 배우들끼리 하던 인사"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "브레이크 어 레그는 행운을 빌어라는 뜻이에요"
+   },
+   "sub": {
+    "main": "break a leg는\n‘행운을 빌어’라는 뜻이에요"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "badge": {
+    "ok": false,
+    "text": "직역 ‘다리 부러져라’ → 오해!"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "다리 부러져라가 아니에요"
+   },
+   "sub": {
+    "main": "‘다리 부러져라’가\n아니에요!"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "badge": {
+    "ok": true,
+    "text": "면접 · 발표 · 공연 전에 = Break a leg!"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "면접, 발표, 공연 전에 응원으로 써요"
+   },
+   "sub": {
+    "main": "면접, 발표, 공연 전에\n응원으로 써요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "브레이크 어는 브레이커처럼 이어서"
+   },
+   "sub": {
+    "main": "break a는\n‘브레이커’처럼 이어서"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "chunks": [
+     "Break a",
+     "leg!"
+    ],
+    "slow": true
+   },
+   "sub": {
+    "main": "Break a leg!",
+    "pron": "브레이커·레그"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.2,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 해 보세요!"
+   },
+   "sub": {
+    "main": "따라 해 보세요!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.1,
+   "hold": 1.0,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Break a leg!"
+   },
+   "sub": {
+    "main": "Break a leg!",
+    "pron": "브레이커 레그!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 1.0,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Break a leg!"
+   },
+   "sub": {
+    "main": "Break a leg!",
+    "pron": "브레이커 레그!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 0.8,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Break a leg!"
+   },
+   "sub": {
+    "main": "Break a leg!",
+    "pron": "브레이커 레그!"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.3,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Break a leg!"
+   },
+   "sub": {
+    "main": "Break a leg!",
+    "pron": "브레이커 레그!",
+    "mean": "잘하고 와, 행운을 빌어!"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.1,
+   "hold": 0.4,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Thanks! I'll do my best."
+   },
+   "sub": {
+    "main": "Thanks! I'll do my best.",
+    "pron": "땡스! 아일 두 마이 베스트",
+    "mean": "고마워! 최선을 다할게"
+   }
+  },
+  {
+   "scene": "final",
+   "owl": true,
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy",
+    "owl": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.9,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 했다면 댓글에 완료!"
+   },
+   "sub": {
+    "main": "따라 했다면\n댓글에 ‘완료’!"
+   }
+  }
+ ],
+ "quiz": {
+  "title": "Q. “Break a leg” 무슨 뜻?",
+  "a": {
+   "text": "행운을 빌어, 잘하고 와!",
+   "pron": "응원하는 인사"
+  },
+  "b": {
+   "text": "다리 부러져라!",
+   "pron": "(직역) 다리를 부러뜨려"
+  }
+ },
+ "answerCard": {
+  "text": "Break a leg!",
+  "pron": "브레이크 어 레그!"
+ }
+}

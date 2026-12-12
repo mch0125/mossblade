@@ -1,0 +1,379 @@
+{
+ "id": "idiom01",
+ "theme": "cafe",
+ "menu": [
+  [
+   "COFFEE",
+   "$4"
+  ],
+  [
+   "LATTE",
+   "$5"
+  ],
+  [
+   "MUFFIN",
+   "$3"
+  ]
+ ],
+ "header": [
+  "미드에 자주 나오는 표현",
+  "“I'm all ears” 무슨 뜻?"
+ ],
+ "beats": [
+  {
+   "scene": "wide",
+   "pre": 0.4,
+   "hold": 0.3,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Can I tell you something?"
+   },
+   "sub": {
+    "main": "Can I tell you something?",
+    "pron": "캔 아이 텔 유 썸띵?",
+    "mean": "얘기 하나 해도 돼?"
+   }
+  },
+  {
+   "scene": "wide",
+   "pre": 0.1,
+   "hold": 0.7,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Sure, I'm all ears."
+   },
+   "sub": {
+    "main": "Sure, I'm all ears.",
+    "pron": "슈어, 아임 올 이어즈"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "pre": 0.2,
+   "hold": 0.2,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "아임 올 이어즈, 무슨 뜻일까요?"
+   },
+   "sub": {
+    "main": "“I'm all ears”\n무슨 뜻일까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "countdown": 4,
+   "sub": {
+    "main": "“I'm all ears”\n무슨 뜻일까요?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.4,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "All ears? Your ears look fine!"
+   },
+   "sub": {
+    "main": "All ears? Your ears look fine!",
+    "pron": "올 이어즈? 유어 이어즈 룩 파인!",
+    "mean": "귀가 다라고? 귀 멀쩡한데!"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "frown"
+   },
+   "pre": 0.5,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "No, I mean go ahead. I'm listening."
+   },
+   "sub": {
+    "main": "No, I mean go ahead. I'm listening.",
+    "pron": "노, 아이 민 고 어헤드. 아임 리스닝",
+    "mean": "아니, 말해 보라고. 듣고 있어."
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.2,
+   "hold": 0.4,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "정답은 A!"
+   },
+   "sub": {
+    "main": "정답은 A!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "owl",
+    "lang": "en",
+    "text": "I'm all ears."
+   },
+   "sub": {
+    "main": "I'm all ears.",
+    "mean": "말해 봐, 잘 듣고 있어"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "word",
+    "big": "all ears",
+    "line1": "올 이어즈 = 온몸이 귀",
+    "line2": "그만큼 집중해서 듣는다"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "올 이어즈는 온몸이 귀일 만큼 집중해서 듣는다는 뜻이에요"
+   },
+   "sub": {
+    "main": "all ears는 온몸이 귀일 만큼\n집중해서 듣는다는 뜻"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "badge": {
+    "ok": false,
+    "text": "직역 ‘나는 온통 귀야’ → 어색해요"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "귀가 다라고 직역하면 안 돼요"
+   },
+   "sub": {
+    "main": "‘귀가 다’라고\n직역하면 안 돼요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "badge": {
+    "ok": true,
+    "text": "Go ahead, I'm all ears = 어서 말해 봐"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "어서 말해 봐 하고 관심을 보일 때 써요"
+   },
+   "sub": {
+    "main": "‘어서 말해 봐’ 하고\n관심을 보일 때 써요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "올 이어즈는 올리어즈처럼 이어서"
+   },
+   "sub": {
+    "main": "all ears는\n‘올리어즈’처럼 이어서"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "chunks": [
+     "I'm",
+     "all ears."
+    ],
+    "slow": true
+   },
+   "sub": {
+    "main": "I'm all ears.",
+    "pron": "아임·올리어즈"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.2,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 해 보세요!"
+   },
+   "sub": {
+    "main": "따라 해 보세요!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.1,
+   "hold": 1.0,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I'm all ears."
+   },
+   "sub": {
+    "main": "I'm all ears.",
+    "pron": "아임 올리어즈"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 1.0,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I'm all ears."
+   },
+   "sub": {
+    "main": "I'm all ears.",
+    "pron": "아임 올리어즈"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 0.8,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I'm all ears."
+   },
+   "sub": {
+    "main": "I'm all ears.",
+    "pron": "아임 올리어즈"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.3,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I'm all ears."
+   },
+   "sub": {
+    "main": "I'm all ears.",
+    "pron": "아임 올리어즈",
+    "mean": "말해 봐, 잘 듣고 있어"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.1,
+   "hold": 0.4,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Okay, so here's the thing…"
+   },
+   "sub": {
+    "main": "Okay, so here's the thing…",
+    "pron": "오케이, 쏘 히어즈 더 띵…",
+    "mean": "좋아, 그게 말이야…"
+   }
+  },
+  {
+   "scene": "final",
+   "owl": true,
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy",
+    "owl": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.9,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 했다면 댓글에 완료!"
+   },
+   "sub": {
+    "main": "따라 했다면\n댓글에 ‘완료’!"
+   }
+  }
+ ],
+ "quiz": {
+  "title": "Q. “I'm all ears” 무슨 뜻?",
+  "a": {
+   "text": "말해 봐, 잘 듣고 있어",
+   "pron": "온 신경을 귀에 집중"
+  },
+  "b": {
+   "text": "나는 귀가 커",
+   "pron": "(직역) 나는 온통 귀야"
+  }
+ },
+ "answerCard": {
+  "text": "I'm all ears.",
+  "pron": "아임 올 이어즈"
+ }
+}

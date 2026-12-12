@@ -1,0 +1,380 @@
+{
+ "id": "idiom03",
+ "theme": "diner",
+ "menu": [
+  [
+   "BURGER",
+   "$12"
+  ],
+  [
+   "PASTA",
+   "$15"
+  ],
+  [
+   "SODA",
+   "$3"
+  ]
+ ],
+ "header": [
+  "미드에 자주 나오는 표현",
+  "“I'm on the fence” 무슨 뜻?"
+ ],
+ "beats": [
+  {
+   "scene": "wide",
+   "pre": 0.4,
+   "hold": 0.3,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Are you going to the party?"
+   },
+   "sub": {
+    "main": "Are you going to the party?",
+    "pron": "아 유 고잉 투 더 파티?",
+    "mean": "너 파티 갈 거야?"
+   }
+  },
+  {
+   "scene": "wide",
+   "pre": 0.1,
+   "hold": 0.7,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Hmm, I'm on the fence."
+   },
+   "sub": {
+    "main": "Hmm, I'm on the fence.",
+    "pron": "흠, 아임 온 더 펜스"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "pre": 0.2,
+   "hold": 0.2,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "아임 온 더 펜스, 무슨 뜻일까요?"
+   },
+   "sub": {
+    "main": "“I'm on the fence”\n무슨 뜻일까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "countdown": 4,
+   "sub": {
+    "main": "“I'm on the fence”\n무슨 뜻일까요?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.4,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "On the fence? Get down, it's dangerous!"
+   },
+   "sub": {
+    "main": "On the fence? Get down, it's dangerous!",
+    "pron": "온 더 펜스? 겟 다운, 잇츠 데인저러스!",
+    "mean": "울타리 위? 내려와, 위험해!"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "frown"
+   },
+   "pre": 0.5,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "No, I mean I haven't decided yet."
+   },
+   "sub": {
+    "main": "No, I mean I haven't decided yet.",
+    "pron": "노, 아이 민 아이 해븐트 디사이디드 옛",
+    "mean": "아니, 아직 못 정했다고."
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.2,
+   "hold": 0.4,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "정답은 A!"
+   },
+   "sub": {
+    "main": "정답은 A!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "owl",
+    "lang": "en",
+    "text": "I'm on the fence."
+   },
+   "sub": {
+    "main": "I'm on the fence.",
+    "mean": "아직 고민 중이야"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "word",
+    "big": "on the fence",
+    "line1": "온 더 펜스 = 결정 못 한 상태",
+    "line2": "울타리 양쪽 사이에서 망설임"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "온 더 펜스는 어느 쪽도 못 정한 상태예요"
+   },
+   "sub": {
+    "main": "on the fence는\n어느 쪽도 못 정한 상태예요"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "badge": {
+    "ok": false,
+    "text": "직역 ‘울타리 위에 있어’ → 오해!"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "진짜 울타리 위에 있는 게 아니에요"
+   },
+   "sub": {
+    "main": "진짜 울타리 위에\n있는 게 아니에요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "badge": {
+    "ok": true,
+    "text": "아직 고민 중 = I'm on the fence"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "둘 중 못 고를 때, 아직 고민 중이야"
+   },
+   "sub": {
+    "main": "둘 중 못 고를 때\n‘아직 고민 중이야’"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "온 더는 온더 한 번에"
+   },
+   "sub": {
+    "main": "on the는\n‘온더’ 한 번에"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "chunks": [
+     "I'm",
+     "on the",
+     "fence."
+    ],
+    "slow": true
+   },
+   "sub": {
+    "main": "I'm on the fence.",
+    "pron": "아임·온더·펜스"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.2,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 해 보세요!"
+   },
+   "sub": {
+    "main": "따라 해 보세요!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.1,
+   "hold": 1.0,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I'm on the fence."
+   },
+   "sub": {
+    "main": "I'm on the fence.",
+    "pron": "아임 온더 펜스"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 1.0,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I'm on the fence."
+   },
+   "sub": {
+    "main": "I'm on the fence.",
+    "pron": "아임 온더 펜스"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 0.8,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I'm on the fence."
+   },
+   "sub": {
+    "main": "I'm on the fence.",
+    "pron": "아임 온더 펜스"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.3,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I'm on the fence."
+   },
+   "sub": {
+    "main": "I'm on the fence.",
+    "pron": "아임 온더 펜스",
+    "mean": "아직 고민 중이야"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.1,
+   "hold": 0.4,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Take your time."
+   },
+   "sub": {
+    "main": "Take your time.",
+    "pron": "테익 유어 타임",
+    "mean": "천천히 생각해"
+   }
+  },
+  {
+   "scene": "final",
+   "owl": true,
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy",
+    "owl": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.9,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 했다면 댓글에 완료!"
+   },
+   "sub": {
+    "main": "따라 했다면\n댓글에 ‘완료’!"
+   }
+  }
+ ],
+ "quiz": {
+  "title": "Q. “I'm on the fence” 무슨 뜻?",
+  "a": {
+   "text": "아직 고민 중이야",
+   "pron": "어느 쪽도 못 정함"
+  },
+  "b": {
+   "text": "울타리 위에 있어",
+   "pron": "(직역) 나 울타리 위야"
+  }
+ },
+ "answerCard": {
+  "text": "I'm on the fence.",
+  "pron": "아임 온 더 펜스"
+ }
+}

@@ -1,0 +1,366 @@
+{
+ "id": "ep04",
+ "theme": "hotel",
+ "menu": [
+  [
+   "CHECK-IN",
+   "3 PM"
+  ],
+  [
+   "CHECK-OUT",
+   "11 AM"
+  ],
+  [
+   "WI-FI",
+   "FREE"
+  ]
+ ],
+ "header": [
+  "미국 호텔 프런트에서",
+  "예약했다고 말하려면?"
+ ],
+ "beats": [
+  {
+   "scene": "wide",
+   "pre": 0.4,
+   "hold": 0.9,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Hi, how can I help you?"
+   },
+   "sub": {
+    "main": "Hi, how can I help you?",
+    "pron": "하이, 하우 캔 아이 헬프 유?",
+    "mean": "무엇을 도와드릴까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "pre": 0.3,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "예약하고 왔을 땐, 뭐라고 할까요?"
+   },
+   "sub": {
+    "main": "예약하고 왔을 땐,\n뭐라고 할까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "countdown": 4,
+   "sub": {
+    "main": "예약하고 왔을 땐,\n뭐라고 할까요?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I have an appointment!"
+   },
+   "sub": {
+    "main": "I have an appointment!",
+    "pron": "아이 해브 언 어포인트먼트!",
+    "mean": "약속이 있어요!"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "frown"
+   },
+   "pre": 0.9,
+   "hold": 0.7,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "An appointment? With whom?"
+   },
+   "sub": {
+    "main": "An appointment…? With whom?",
+    "pron": "언 어포인트먼트…? 위드 훔?",
+    "mean": "약속이요…? 누구랑요?"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "정답은 A!"
+   },
+   "sub": {
+    "main": "정답은 A!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "owl",
+    "lang": "en",
+    "text": "I have a reservation."
+   },
+   "sub": {
+    "main": "I have a reservation.",
+    "mean": "예약했어요"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "word",
+    "big": "reservation",
+    "line1": "레저베이션 = 호텔·식당 예약",
+    "line2": "appointment = 병원·미팅 약속"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "레저베이션은 호텔이나 식당 예약이에요"
+   },
+   "sub": {
+    "main": "reservation(레저베이션)은\n호텔·식당 예약이에요"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "badge": {
+    "ok": false,
+    "text": "appointment → 병원·미팅 약속"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "어포인트먼트는 병원이나 미팅 약속이에요"
+   },
+   "sub": {
+    "main": "‘어포인트먼트’는\n병원·미팅 약속이에요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "badge": {
+    "ok": true,
+    "text": "reservation under + 이름 (under Kim)"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "이름은 뒤에 언더, 언더 킴처럼"
+   },
+   "sub": {
+    "main": "이름은 뒤에 ‘언더’\n‘언더 킴’처럼"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "레저베이션은 베이에 힘을 줘요"
+   },
+   "sub": {
+    "main": "reservation은\n‘베이’에 힘을 줘요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "chunks": [
+     "I have a",
+     "reser",
+     "vation."
+    ],
+    "slow": true
+   },
+   "sub": {
+    "main": "I have a reservation.",
+    "pron": "아이 해버·레저·베이션"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 해 보세요!"
+   },
+   "sub": {
+    "main": "따라 해 보세요!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.1,
+   "hold": 1.1,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I have a reservation."
+   },
+   "sub": {
+    "main": "I have a reservation.",
+    "pron": "아이 해버 레저베이션"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 1.1,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I have a reservation."
+   },
+   "sub": {
+    "main": "I have a reservation.",
+    "pron": "아이 해버 레저베이션"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 0.9,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I have a reservation."
+   },
+   "sub": {
+    "main": "I have a reservation.",
+    "pron": "아이 해버 레저베이션"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.4,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "I have a reservation."
+   },
+   "sub": {
+    "main": "I have a reservation.",
+    "pron": "아이 해버 레저베이션",
+    "mean": "예약했어요"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Great. May I have your name?"
+   },
+   "sub": {
+    "main": "Great. May I have your name?",
+    "pron": "그레잇. 메이 아이 해브 유어 네임?",
+    "mean": "네, 성함이 어떻게 되세요?"
+   }
+  },
+  {
+   "scene": "final",
+   "owl": true,
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy",
+    "owl": "happy"
+   },
+   "pre": 0.3,
+   "hold": 1.0,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 했다면 댓글에 완료!"
+   },
+   "sub": {
+    "main": "따라 했다면\n댓글에 ‘완료’!"
+   }
+  }
+ ],
+ "quiz": {
+  "title": "Q. 예약하고 왔을 땐?",
+  "a": {
+   "text": "I have a reservation.",
+   "pron": "아이 해브 어 레저베이션"
+  },
+  "b": {
+   "text": "I have an appointment.",
+   "pron": "아이 해브 언 어포인트먼트"
+  }
+ },
+ "answerCard": {
+  "text": "I have a reservation.",
+  "pron": "아이 해브 어 레저베이션"
+ }
+}

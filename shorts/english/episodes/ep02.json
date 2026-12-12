@@ -1,0 +1,367 @@
+{
+ "id": "ep02",
+ "theme": "cafe",
+ "menu": [
+  [
+   "COFFEE",
+   "$4"
+  ],
+  [
+   "LATTE",
+   "$5"
+  ],
+  [
+   "MUFFIN",
+   "$3"
+  ]
+ ],
+ "header": [
+  "미국 카페에서 주문할 때",
+  "아아 한 잔 시키려면?"
+ ],
+ "beats": [
+  {
+   "scene": "wide",
+   "pre": 0.4,
+   "hold": 0.9,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Hi, what can I get for you?"
+   },
+   "sub": {
+    "main": "Hi, what can I get for you?",
+    "pron": "하이, 왓 캔 아이 겟 포 유?",
+    "mean": "뭘로 드릴까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "pre": 0.3,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "아이스 아메리카노, 어떻게 주문할까요?"
+   },
+   "sub": {
+    "main": "아이스 아메리카노,\n어떻게 주문할까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "countdown": 4,
+   "sub": {
+    "main": "아이스 아메리카노,\n어떻게 주문할까요?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "A-A, please!"
+   },
+   "sub": {
+    "main": "A-A, please!",
+    "pron": "에이에이, 플리즈!",
+    "mean": "아아요!"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "frown"
+   },
+   "pre": 0.6,
+   "hold": 0.7,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "A, A? Sorry?"
+   },
+   "sub": {
+    "main": "A… A? Sorry?",
+    "pron": "에이… 에이? 쏘리?",
+    "mean": "에이…에이? 네?"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "정답은 A!"
+   },
+   "sub": {
+    "main": "정답은 A!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "owl",
+    "lang": "en",
+    "text": "Can I get an iced Americano?"
+   },
+   "sub": {
+    "main": "Can I get an iced Americano?",
+    "mean": "아이스 아메리카노 하나 주세요"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "word",
+    "big": "iced",
+    "line1": "아이스트 = 얼음을 넣은",
+    "line2": "ice = 얼음 그 자체"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "아이스트는 얼음을 넣은이라는 뜻이에요"
+   },
+   "sub": {
+    "main": "iced(아이스트)는\n‘얼음을 넣은’이라는 뜻이에요"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "badge": {
+    "ok": false,
+    "text": "A-A → 미국에선 안 통해요"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "아아는 한국식 줄임말, 미국에선 안 통해요"
+   },
+   "sub": {
+    "main": "‘아아’는 한국식 줄임말\n미국에선 안 통해요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "badge": {
+    "ok": true,
+    "text": "iced Americano (사이즈: small · medium · large)"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "사이즈를 물으면 스몰, 미디엄, 라지"
+   },
+   "sub": {
+    "main": "사이즈를 물으면\n‘스몰 · 미디엄 · 라지’"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "겟 언은 게런처럼 이어서"
+   },
+   "sub": {
+    "main": "get an은\n‘게런’처럼 이어서"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "chunks": [
+     "Can I",
+     "get an",
+     "iced",
+     "Americano?"
+    ],
+    "slow": true
+   },
+   "sub": {
+    "main": "Can I get an iced Americano?",
+    "pron": "캐·나이·게·런·아이스트·아메리카노"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 해 보세요!"
+   },
+   "sub": {
+    "main": "따라 해 보세요!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.9,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Can I get an iced Americano?"
+   },
+   "sub": {
+    "main": "Can I get an iced Americano?",
+    "pron": "캐나이 게런 아이스트 아메리카노?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 0.9,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Can I get an iced Americano?"
+   },
+   "sub": {
+    "main": "Can I get an iced Americano?",
+    "pron": "캐나이 게런 아이스트 아메리카노?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 0.7,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Can I get an iced Americano?"
+   },
+   "sub": {
+    "main": "Can I get an iced Americano?",
+    "pron": "캐나이 게런 아이스트 아메리카노?"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.4,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Can I get an iced Americano?"
+   },
+   "sub": {
+    "main": "Can I get an iced Americano?",
+    "pron": "캐나이 게런 아이스트 아메리카노?",
+    "mean": "아이스 아메리카노 하나 주시겠어요?"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Sure! What size?"
+   },
+   "sub": {
+    "main": "Sure! What size?",
+    "pron": "슈어! 왓 사이즈?",
+    "mean": "네! 사이즈는요?"
+   }
+  },
+  {
+   "scene": "final",
+   "owl": true,
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy",
+    "owl": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.8,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 했다면 댓글에 완료!"
+   },
+   "sub": {
+    "main": "따라 했다면\n댓글에 ‘완료’!"
+   }
+  }
+ ],
+ "quiz": {
+  "title": "Q. 아이스 아메리카노를 주문할 땐?",
+  "a": {
+   "text": "Can I get an iced Americano?",
+   "pron": "캔 아이 겟 언 아이스트 아메리카노?"
+  },
+  "b": {
+   "text": "A-A, please.",
+   "pron": "에이에이, 플리즈"
+  }
+ },
+ "answerCard": {
+  "text": "Can I get an iced Americano?",
+  "pron": "캔 아이 겟 언 아이스트 아메리카노?"
+ }
+}

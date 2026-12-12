@@ -43,46 +43,57 @@ function fitTexts(root){
 }
 
 /* ---------- 배경 ---------- */
-const DEFS = `<defs>
-    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e8c4"/><stop offset="1" stop-color="#eccb92"/></linearGradient>
+
+const THEMES = {
+  diner:  {sign:'DINER',  wall:['#f8e8c4','#eccb92'], aw:['#d8453b','#fbf1e1'], plate:'#2b2f3a', signFill:'#ffe9a8', signStroke:'#e04b3f', lamp:'#d8453b',
+           board:'#7a4a2a', boardEdge:'#4a2c18', ctop:'#dfe3e9', cfront:'#c4372f', cstripe:'#fbf1e1', cline:'#9d2a24'},
+  cafe:   {sign:'CAFE',   wall:['#f3e7d6','#dcc3a3'], aw:['#2f6b4f','#f4ead8'], plate:'#3b2a20', signFill:'#fff2d6', signStroke:'#2f6b4f', lamp:'#e0a03a',
+           board:'#2f3b33', boardEdge:'#1c241f', ctop:'#b98657', cfront:'#6e4429', cstripe:'#8a5a3a', cline:'#55331e'},
+  market: {sign:'MARKET', wall:['#eef5ea','#cfe3c6'], aw:['#3a9a5b','#ffffff'], plate:'#24452f', signFill:'#fff7d1', signStroke:'#e7a92e', lamp:'#3a9a5b',
+           board:'#ffffff', boardEdge:'#3a9a5b', boardText:'#24452f', boardPrice:'#e0352b', ctop:'#cfd5dc', cfront:'#3f4b5c', cstripe:'#e7a92e', cline:'#2d3644'},
+  hotel:  {sign:'HOTEL',  wall:['#f2ece2','#d9cbb4'], aw:['#24375e','#f1e6cf'], plate:'#1d2740', signFill:'#f5d77a', signStroke:'#8a6a1f', lamp:'#d9b24a',
+           board:'#24375e', boardEdge:'#16223b', ctop:'#e9dcc0', cfront:'#5b3a2a', cstripe:'#d9b24a', cline:'#432a1e'},
+  station:{sign:'INFO',   wall:['#e9f1f7','#c3d6e4'], aw:['#2a6fb0','#ffffff'], plate:'#1f2f45', signFill:'#ffffff', signStroke:'#2a6fb0', lamp:'#2a6fb0',
+           board:'#1f2f45', boardEdge:'#111a27', ctop:'#d6dde5', cfront:'#2a6fb0', cstripe:'#ffd84d', cline:'#1f5a92'},
+};
+const TH = () => THEMES[TL.theme] || THEMES.diner;
+const DEFS_FN = () => `<defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${TH().wall[0]}"/><stop offset="1" stop-color="${TH().wall[1]}"/></linearGradient>
     <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7f3"/><stop offset="1" stop-color="#a3d3c4"/></linearGradient>
   </defs>`;
 function bgDiner(){
+  const th = TH();
   let s = `<rect width="1080" height="1920" fill="url(#wall)"/>`;
-  // 벽 아래쪽 체크 타일 띠
   s += `<rect x="0" y="300" width="1080" height="10" fill="#000" opacity=".07"/>`;
-  // 차양(빨강/크림 줄무늬)
   for (let i=0;i<12;i++){
-    const c = i%2 ? '#fbf1e1' : '#d8453b';
+    const c = i%2 ? th.aw[1] : th.aw[0];
     s += `<rect x="${i*90}" y="0" width="90" height="300" fill="${c}"/>`;
     s += `<path d="M${i*90} 298 A45 45 0 0 0 ${i*90+90} 298 Z" fill="${c}" stroke="${INK}" stroke-width="4"/>`;
   }
   s += `<line x1="0" y1="298" x2="1080" y2="298" stroke="${INK}" stroke-width="4"/>`;
-  // 펜던트 조명
   for (const x of [80, 1000]){
     s += `<line x1="${x}" y1="340" x2="${x}" y2="470" stroke="${INK}" stroke-width="5"/>`;
-    s += `<path d="M${x-55} 520 A55 55 0 0 1 ${x+55} 520 Z" fill="#d8453b" stroke="${INK}" stroke-width="5"/>`;
+    s += `<path d="M${x-55} 520 A55 55 0 0 1 ${x+55} 520 Z" fill="${th.lamp}" stroke="${INK}" stroke-width="5"/>`;
     s += `<ellipse cx="${x}" cy="526" rx="22" ry="10" fill="#ffe08a" stroke="${INK}" stroke-width="4"/>`;
   }
-  // 간판
-  s += `<rect x="330" y="368" width="420" height="110" rx="22" fill="#2b2f3a" stroke="${INK}" stroke-width="5"/>`;
-  s += txt(540, 446, 'DINER', 70, '#ffe9a8', {sw:8, strokeColor:'#e04b3f', ls:14});
-  // 메뉴판
+  s += `<rect x="330" y="368" width="420" height="110" rx="22" fill="${th.plate}" stroke="${INK}" stroke-width="5"/>`;
+  s += txt(540, 446, th.sign, 70, th.signFill, {sw:8, strokeColor:th.signStroke, ls:14, maxw:360});
   const menu = TL.menu || [['BURGER','$12'],['PASTA','$15'],['SODA','$3']];
   menu.forEach(([n,p],i)=>{
     const cx = 270 + i*270;
-    s += `<rect x="${cx-105}" y="520" width="210" height="140" rx="14" fill="#7a4a2a" stroke="#4a2c18" stroke-width="5"/>`;
-    s += txt(cx, 578, n, 34, '#fbe7c6', {stroke:false, weight:800});
-    s += txt(cx, 632, p, 40, '#ffd84d', {stroke:false, weight:900});
+    s += `<rect x="${cx-105}" y="520" width="210" height="140" rx="14" fill="${th.board}" stroke="${th.boardEdge}" stroke-width="5"/>`;
+    s += txt(cx, 578, n, 34, th.boardText||'#fbe7c6', {stroke:false, weight:800, maxw:180});
+    s += txt(cx, 632, p, 40, th.boardPrice||'#ffd84d', {stroke:false, weight:900, maxw:180});
   });
   return s;
 }
 function counter(y){
-  let s = `<rect x="-10" y="${y}" width="1100" height="34" rx="6" fill="#dfe3e9" stroke="${INK}" stroke-width="5"/>`;
-  s += `<rect x="0" y="${y+34}" width="1080" height="${1920-y}" fill="#c4372f"/>`;
+  const th = TH();
+  let s = `<rect x="-10" y="${y}" width="1100" height="34" rx="6" fill="${th.ctop}" stroke="${INK}" stroke-width="5"/>`;
+  s += `<rect x="0" y="${y+34}" width="1080" height="${1920-y}" fill="${th.cfront}"/>`;
   s += `<rect x="0" y="${y+34}" width="1080" height="12" fill="#000" opacity=".15"/>`;
-  s += `<rect x="0" y="${y+110}" width="1080" height="28" fill="#fbf1e1"/>`;
-  for (let x=135;x<1080;x+=270) s += `<line x1="${x}" y1="${y+46}" x2="${x}" y2="1920" stroke="#9d2a24" stroke-width="5"/>`;
+  s += `<rect x="0" y="${y+110}" width="1080" height="28" fill="${th.cstripe}"/>`;
+  for (let x=135;x<1080;x+=270) s += `<line x1="${x}" y1="${y+46}" x2="${x}" y2="1920" stroke="${th.cline}" stroke-width="5"/>`;
   return s;
 }
 function bgMint(){ return `<rect width="1080" height="1920" fill="url(#mint)"/>`; }
@@ -275,7 +286,7 @@ window.renderAt = f => {
   let beat = TL.beats.find(b => t >= b.start && t < b.end) || TL.beats[TL.beats.length-1];
   const m = beat.mood || {};
   const mo = w => mouth(beat, w, t, f);
-  let s = DEFS;
+  let s = DEFS_FN();
   const sc = beat.scene;
   if (sc === 'owl'){
     s += bgMint();

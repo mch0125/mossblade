@@ -123,7 +123,7 @@ def build(ep_id):
 
     tl = {"fps": FPS, "duration": total, "frames": nf, "env": env, "beats": beats,
           "header": ep["header"], "quiz": ep["quiz"], "answerCard": ep["answerCard"],
-          "theme": ep.get("theme", "diner")}
+          "theme": ep.get("theme", "diner"), "menu": ep.get("menu")}
     tl_path = os.path.join(OUT, ep_id + ".timeline.json")
     json.dump(tl, open(tl_path, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"{ep_id}: {total:.2f}s, {nf} frames")

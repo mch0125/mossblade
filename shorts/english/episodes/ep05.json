@@ -1,0 +1,366 @@
+{
+ "id": "ep05",
+ "theme": "station",
+ "menu": [
+  [
+   "LINE 1",
+   "→"
+  ],
+  [
+   "LINE 2",
+   "←"
+  ],
+  [
+   "EXIT",
+   "↑"
+  ]
+ ],
+ "header": [
+  "미국 지하철역에서",
+  "화장실 찾으려면?"
+ ],
+ "beats": [
+  {
+   "scene": "wide",
+   "pre": 0.4,
+   "hold": 0.9,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "Hi, do you need any help?"
+   },
+   "sub": {
+    "main": "Hi, do you need any help?",
+    "pron": "하이, 두 유 니드 애니 헬프?",
+    "mean": "도와드릴까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "pre": 0.3,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "화장실 찾을 땐, 뭐라고 할까요?"
+   },
+   "sub": {
+    "main": "화장실 찾을 땐,\n뭐라고 할까요?"
+   }
+  },
+  {
+   "scene": "wide",
+   "quiz": true,
+   "countdown": 4,
+   "sub": {
+    "main": "화장실 찾을 땐,\n뭐라고 할까요?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Where's the toilet?"
+   },
+   "sub": {
+    "main": "Where's the toilet?",
+    "pron": "웨어즈 더 토일렛?",
+    "mean": "변기 어디 있어요?"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "frown"
+   },
+   "pre": 0.9,
+   "hold": 0.7,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "The toilet? Oh, the restroom?"
+   },
+   "sub": {
+    "main": "The toilet…? Oh, the restroom?",
+    "pron": "더 토일렛…? 오, 더 레스트룸?",
+    "mean": "변기요…? 아, 화장실이요?"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.2,
+   "hold": 0.5,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "정답은 A!"
+   },
+   "sub": {
+    "main": "정답은 A!"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "answer"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "owl",
+    "lang": "en",
+    "text": "Where's the restroom?"
+   },
+   "sub": {
+    "main": "Where's the restroom?",
+    "mean": "화장실이 어디예요?"
+   }
+  },
+  {
+   "scene": "owl",
+   "card": {
+    "type": "word",
+    "big": "restroom",
+    "line1": "레스트룸 = 공공장소 화장실",
+    "line2": "집에서는 bathroom"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "레스트룸은 밖에서 쓰는 화장실이에요"
+   },
+   "sub": {
+    "main": "restroom(레스트룸)은\n밖에서 쓰는 ‘화장실’이에요"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "badge": {
+    "ok": false,
+    "text": "toilet → 미국에선 ‘변기’ 느낌"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "토일렛은 미국에선 변기 느낌이에요"
+   },
+   "sub": {
+    "main": "‘토일렛’은 미국에선\n‘변기’ 느낌이에요"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "badge": {
+    "ok": true,
+    "text": "restroom (집에선 bathroom)"
+   },
+   "pre": 0.2,
+   "hold": 0.6,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "밖에선 레스트룸, 집에선 배쓰룸"
+   },
+   "sub": {
+    "main": "밖에선 ‘레스트룸’\n집에선 ‘배쓰룸’"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "웨어즈 더는 웨어즈더 한 번에"
+   },
+   "sub": {
+    "main": "Where's the는\n‘웨어즈더’ 한 번에"
+   }
+  },
+  {
+   "scene": "penguin",
+   "mood": {
+    "penguin": "normal"
+   },
+   "pre": 0.1,
+   "hold": 0.6,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "chunks": [
+     "Where's",
+     "the",
+     "restroom?"
+    ],
+    "slow": true
+   },
+   "sub": {
+    "main": "Where's the restroom?",
+    "pron": "웨어즈·더·레스트룸"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.2,
+   "hold": 0.3,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 해 보세요!"
+   },
+   "sub": {
+    "main": "따라 해 보세요!"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.1,
+   "hold": 1.1,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Where's the restroom?"
+   },
+   "sub": {
+    "main": "Where's the restroom?",
+    "pron": "웨어즈더 레스트룸?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 1.1,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Where's the restroom?"
+   },
+   "sub": {
+    "main": "Where's the restroom?",
+    "pron": "웨어즈더 레스트룸?"
+   }
+  },
+  {
+   "scene": "cat",
+   "mood": {
+    "cat": "normal"
+   },
+   "pre": 0.0,
+   "hold": 0.9,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Where's the restroom?"
+   },
+   "sub": {
+    "main": "Where's the restroom?",
+    "pron": "웨어즈더 레스트룸?"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.3,
+   "hold": 0.4,
+   "say": {
+    "who": "cat",
+    "lang": "en",
+    "text": "Where's the restroom?"
+   },
+   "sub": {
+    "main": "Where's the restroom?",
+    "pron": "웨어즈더 레스트룸?",
+    "mean": "화장실이 어디예요?"
+   }
+  },
+  {
+   "scene": "final",
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy"
+   },
+   "pre": 0.1,
+   "hold": 0.5,
+   "say": {
+    "who": "penguin",
+    "lang": "en",
+    "text": "It's right over there."
+   },
+   "sub": {
+    "main": "It's right over there.",
+    "pron": "잇츠 라잇 오버 데어",
+    "mean": "바로 저쪽이에요"
+   }
+  },
+  {
+   "scene": "final",
+   "owl": true,
+   "mood": {
+    "cat": "happy",
+    "penguin": "happy",
+    "owl": "happy"
+   },
+   "pre": 0.3,
+   "hold": 1.0,
+   "say": {
+    "who": "narrator",
+    "lang": "ko",
+    "text": "따라 했다면 댓글에 완료!"
+   },
+   "sub": {
+    "main": "따라 했다면\n댓글에 ‘완료’!"
+   }
+  }
+ ],
+ "quiz": {
+  "title": "Q. 화장실을 찾을 땐?",
+  "a": {
+   "text": "Where's the restroom?",
+   "pron": "웨어즈 더 레스트룸?"
+  },
+  "b": {
+   "text": "Where's the toilet?",
+   "pron": "웨어즈 더 토일렛?"
+  }
+ },
+ "answerCard": {
+  "text": "Where's the restroom?",
+  "pron": "웨어즈 더 레스트룸?"
+ }
+}

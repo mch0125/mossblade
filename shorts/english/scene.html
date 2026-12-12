@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  svg{display:block}
+  text{font-family:"Noto Sans CJK KR","Noto Sans CJK JP",sans-serif}
+</style></head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const INK = '#1d1a17';
+let TL = null;
+
+/* ---------- 유틸 ---------- */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+function popScale(dt, dur=0.25){ // 0 -> 1 (살짝 튀는 효과)
+  if (dt >= dur) return 1;
+  const p = clamp(dt/dur, 0, 1);
+  const s = 1.70158*1.4;
+  return 1 + (s+1)*Math.pow(p-1,3) + s*Math.pow(p-1,2);
+}
+function txt(x, y, s, size, fill, o={}){
+  const sw = o.stroke === false ? 0 : (o.sw ?? size*0.2);
+  const weight = o.weight ?? 900;
+  const anchor = o.anchor ?? 'middle';
+  const maxw = o.maxw ? ` data-maxw="${o.maxw}" data-size="${size}"` : '';
+  const strokeAttr = sw ? ` stroke="${o.strokeColor||INK}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke"` : '';
+  const ls = o.ls ? ` letter-spacing="${o.ls}"` : '';
+  return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}"${strokeAttr}${ls}${maxw}>${esc(s)}</text>`;
+}
+function fitTexts(root){
+  root.querySelectorAll('text[data-maxw]').forEach(el=>{
+    const maxw = +el.dataset.maxw, size = +el.dataset.size;
+    const w = el.getComputedTextLength();
+    if (w > maxw){
+      const ns = size*maxw/w;
+      el.setAttribute('font-size', ns.toFixed(1));
+      const sw = el.getAttribute('stroke-width');
+      if (sw) el.setAttribute('stroke-width', (sw*ns/size).toFixed(1));
+    }
+  });
+}
+
+/* ---------- 배경 ---------- */
+const DEFS = `<defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e8c4"/><stop offset="1" stop-color="#eccb92"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7f3"/><stop offset="1" stop-color="#a3d3c4"/></linearGradient>
+  </defs>`;
+function bgDiner(){
+  let s = `<rect width="1080" height="1920" fill="url(#wall)"/>`;
+  // 벽 아래쪽 체크 타일 띠
+  s += `<rect x="0" y="300" width="1080" height="10" fill="#000" opacity=".07"/>`;
+  // 차양(빨강/크림 줄무늬)
+  for (let i=0;i<12;i++){
+    const c = i%2 ? '#fbf1e1' : '#d8453b';
+    s += `<rect x="${i*90}" y="0" width="90" height="300" fill="${c}"/>`;
+    s += `<path d="M${i*90} 298 A45 45 0 0 0 ${i*90+90} 298 Z" fill="${c}" stroke="${INK}" stroke-width="4"/>`;
+  }
+  s += `<line x1="0" y1="298" x2="1080" y2="298" stroke="${INK}" stroke-width="4"/>`;
+  // 펜던트 조명
+  for (const x of [80, 1000]){
+    s += `<line x1="${x}" y1="340" x2="${x}" y2="470" stroke="${INK}" stroke-width="5"/>`;
+    s += `<path d="M${x-55} 520 A55 55 0 0 1 ${x+55} 520 Z" fill="#d8453b" stroke="${INK}" stroke-width="5"/>`;
+    s += `<ellipse cx="${x}" cy="526" rx="22" ry="10" fill="#ffe08a" stroke="${INK}" stroke-width="4"/>`;
+  }
+  // 간판
+  s += `<rect x="330" y="368" width="420" height="110" rx="22" fill="#2b2f3a" stroke="${INK}" stroke-width="5"/>`;
+  s += txt(540, 446, 'DINER', 70, '#ffe9a8', {sw:8, strokeColor:'#e04b3f', ls:14});
+  // 메뉴판
+  const menu = TL.menu || [['BURGER','$12'],['PASTA','$15'],['SODA','$3']];
+  menu.forEach(([n,p],i)=>{
+    const cx = 270 + i*270;
+    s += `<rect x="${cx-105}" y="520" width="210" height="140" rx="14" fill="#7a4a2a" stroke="#4a2c18" stroke-width="5"/>`;
+    s += txt(cx, 578, n, 34, '#fbe7c6', {stroke:false, weight:800});
+    s += txt(cx, 632, p, 40, '#ffd84d', {stroke:false, weight:900});
+  });
+  return s;
+}
+function counter(y){
+  let s = `<rect x="-10" y="${y}" width="1100" height="34" rx="6" fill="#dfe3e9" stroke="${INK}" stroke-width="5"/>`;
+  s += `<rect x="0" y="${y+34}" width="1080" height="${1920-y}" fill="#c4372f"/>`;
+  s += `<rect x="0" y="${y+34}" width="1080" height="12" fill="#000" opacity=".15"/>`;
+  s += `<rect x="0" y="${y+110}" width="1080" height="28" fill="#fbf1e1"/>`;
+  for (let x=135;x<1080;x+=270) s += `<line x1="${x}" y1="${y+46}" x2="${x}" y2="1920" stroke="#9d2a24" stroke-width="5"/>`;
+  return s;
+}
+function bgMint(){ return `<rect width="1080" height="1920" fill="url(#mint)"/>`; }
+
+/* ---------- 캐릭터 ---------- */
+function place(cx, top, w, vbw, inner){
+  const k = w/vbw;
+  return `<g transform="translate(${cx - w/2} ${top}) scale(${k})">${inner}</g>`;
+}
+function cat(mood, open){
+  const st = `stroke="${INK}" stroke-width="6" stroke-linejoin="round"`;
+  let s = '';
+  s += `<rect x="132" y="470" width="54" height="90" rx="24" fill="#2e3a5c" ${st}/>`;
+  s += `<rect x="214" y="470" width="54" height="90" rx="24" fill="#2e3a5c" ${st}/>`;
+  s += `<rect x="98" y="290" width="204" height="232" rx="72" fill="#3d9b6c" ${st}/>`;
+  s += `<rect x="148" y="280" width="104" height="36" rx="15" fill="#f7ecd2" ${st}/>`;
+  s += `<path d="M66 160 L92 18 L178 88 Z" fill="#f4a23a" ${st}/><path d="M92 128 L104 56 L150 94 Z" fill="#f7b4a6"/>`;
+  s += `<path d="M334 160 L308 18 L222 88 Z" fill="#f4a23a" ${st}/><path d="M308 128 L296 56 L250 94 Z" fill="#f7b4a6"/>`;
+  s += `<ellipse cx="200" cy="185" rx="156" ry="128" fill="#f4a23a" ${st}/>`;
+  for (const x of [181,197,213]) s += `<rect x="${x}" y="62" width="10" height="38" rx="5" fill="#d47f28"/>`;
+  s += `<ellipse cx="200" cy="245" rx="74" ry="52" fill="#fdf1dc"/>`;
+  const wk = `stroke="${INK}" stroke-width="4" stroke-linecap="round"`;
+  s += `<line x1="90" y1="228" x2="14" y2="214" ${wk}/><line x1="90" y1="246" x2="10" y2="252" ${wk}/>`;
+  s += `<line x1="310" y1="228" x2="386" y2="214" ${wk}/><line x1="310" y1="246" x2="390" y2="252" ${wk}/>`;
+  if (mood === 'happy'){
+    s += `<path d="M116 188 Q135 164 154 188" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+    s += `<path d="M246 188 Q265 164 284 188" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+  } else {
+    s += `<ellipse cx="135" cy="180" rx="11" ry="16" fill="${INK}"/><ellipse cx="265" cy="180" rx="11" ry="16" fill="${INK}"/>`;
+  }
+  s += `<path d="M189 222 L211 222 L200 235 Z" fill="#e2737a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+  if (open > 0){
+    s += `<ellipse cx="200" cy="262" rx="${14+6*open}" ry="${8+18*open}" fill="#7a1f24" stroke="${INK}" stroke-width="4"/>`;
+  } else {
+    s += `<path d="M200 235 Q192 254 180 242 M200 235 Q208 254 220 242" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+function penguin(mood, open){
+  const st = `stroke="${INK}" stroke-width="6" stroke-linejoin="round"`;
+  let s = '';
+  s += `<ellipse cx="70" cy="370" rx="40" ry="115" transform="rotate(14 70 370)" fill="#263a5e" ${st}/>`;
+  s += `<ellipse cx="350" cy="370" rx="40" ry="115" transform="rotate(-14 350 370)" fill="#263a5e" ${st}/>`;
+  s += `<path d="M210 40 C330 40 370 170 370 330 C370 470 330 560 210 560 C90 560 50 470 50 330 C50 170 90 40 210 40 Z" fill="#263a5e" ${st}/>`;
+  s += `<path d="M210 150 C250 92 338 100 334 200 C334 330 290 520 210 540 C130 520 86 330 86 200 C82 100 170 92 210 150 Z" fill="#fff"/>`;
+  s += `<rect x="134" y="20" width="152" height="42" rx="17" fill="#f3e6c4" ${st}/>`;
+  if (mood === 'happy'){
+    s += `<path d="M140 215 Q160 190 180 215" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+    s += `<path d="M240 215 Q260 190 280 215" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+  } else {
+    s += `<ellipse cx="160" cy="212" rx="12" ry="17" fill="${INK}"/><ellipse cx="260" cy="212" rx="12" ry="17" fill="${INK}"/>`;
+  }
+  if (mood === 'frown'){
+    s += `<line x1="122" y1="160" x2="188" y2="182" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>`;
+    s += `<line x1="298" y1="160" x2="232" y2="182" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>`;
+  }
+  if (open > 0){
+    const d = 10 + 22*open;
+    s += `<path d="M180 248 L240 248 L210 ${276+d} Z" fill="#7a1f24" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+    s += `<path d="M178 246 L242 246 L210 272 Z" fill="#f2b234" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+    s += `<path d="M192 ${268+d} L228 ${268+d} L210 ${284+d} Z" fill="#f2b234" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  } else {
+    s += `<path d="M178 248 L242 248 L210 290 Z" fill="#f2b234" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  }
+  // 계산대(포스기)
+  s += `<rect x="118" y="430" width="184" height="136" rx="20" fill="#b8372f" ${st}/>`;
+  s += `<circle cx="210" cy="522" r="22" fill="#f6e7c8"/>`;
+  return s;
+}
+function owl(mood, open){
+  const st = `stroke="${INK}" stroke-width="6" stroke-linejoin="round"`;
+  let s = '';
+  s += `<path d="M72 140 L58 54 L134 104 Z" fill="#7a4b2c" ${st}/><path d="M288 140 L302 54 L226 104 Z" fill="#7a4b2c" ${st}/>`;
+  s += `<ellipse cx="44" cy="330" rx="36" ry="92" fill="#5f3920" ${st}/><ellipse cx="316" cy="330" rx="36" ry="92" fill="#5f3920" ${st}/>`;
+  s += `<ellipse cx="180" cy="300" rx="142" ry="208" fill="#7a4b2c" ${st}/>`;
+  s += `<ellipse cx="180" cy="372" rx="92" ry="118" fill="#ead2ae"/>`;
+  for (const [y, xs] of [[318,[132,165,198,231]],[352,[132,165,198,231]],[386,[148,181,214]]])
+    for (const x of xs) s += `<path d="M${x-12} ${y} Q${x} ${y+13} ${x+12} ${y}" fill="none" stroke="#b98a5a" stroke-width="4" stroke-linecap="round"/>`;
+  s += `<line x1="168" y1="210" x2="192" y2="210" stroke="#1f7a7a" stroke-width="10"/>`;
+  for (const x of [123,237]) s += `<circle cx="${x}" cy="210" r="48" fill="#fff" stroke="#1f7a7a" stroke-width="12"/>`;
+  if (mood === 'happy'){
+    s += `<path d="M100 220 Q123 194 146 220" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+    s += `<path d="M214 220 Q237 194 260 220" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+  } else {
+    for (const x of [128,232]) s += `<circle cx="${x}" cy="214" r="17" fill="${INK}"/><circle cx="${x+6}" cy="207" r="5" fill="#fff"/>`;
+  }
+  const bo = open > 0 ? 8 + 12*open : 0;
+  if (bo) s += `<path d="M166 262 L194 262 L180 ${290+bo} Z" fill="#7a1f24" stroke="${INK}" stroke-width="4"/>`;
+  s += `<path d="M164 258 L196 258 L180 284 Z" fill="#f2b234" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  s += `<rect x="118" y="88" width="124" height="44" rx="6" fill="#1d1f26"/>`;
+  s += `<path d="M180 40 L304 84 L180 126 L56 84 Z" fill="#1d1f26" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  s += `<line x1="292" y1="86" x2="300" y2="160" stroke="#f5c542" stroke-width="6"/><circle cx="300" cy="164" r="10" fill="#f5c542"/>`;
+  return s;
+}
+
+/* ---------- 오버레이 ---------- */
+function header(){
+  const [a,b] = TL.header;
+  return `<rect x="60" y="100" width="960" height="250" rx="24" fill="#15181f" opacity=".94"/>` +
+    txt(540, 190, a, 46, '#fff', {stroke:false, weight:700}) +
+    txt(540, 296, b, 74, '#ffd84d', {stroke:false, weight:900, maxw:900});
+}
+function scaled(cx, cy, k, inner){
+  return `<g transform="translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})">${inner}</g>`;
+}
+function quizCard(t, beat){
+  const q = TL.quiz;
+  let s = `<rect x="70" y="410" width="940" height="690" rx="28" fill="#fffaf0" stroke="${INK}" stroke-width="5"/>`;
+  s += txt(540, 490, q.title, 44, INK, {stroke:false, weight:800, maxw:820});
+  const opt = (y, fill, letter, o) =>
+    `<rect x="110" y="${y}" width="860" height="232" rx="22" fill="${fill}"/>` +
+    `<circle cx="176" cy="${y+116}" r="34" fill="${INK}"/>` + txt(176, y+132, letter, 42, '#fff', {stroke:false}) +
+    txt(580, y+108, o.text, 54, INK, {stroke:false, weight:900, maxw:700}) +
+    txt(580, y+172, o.pron, 34, '#3a3a3a', {stroke:false, weight:700, maxw:700});
+  s += opt(536, '#fde68a', 'A', q.a) + opt(800, '#bfdffa', 'B', q.b);
+  if (beat.countdown){
+    const n = beat.countdown;
+    const k = clamp(Math.floor(t - beat.cdStart), 0, n-1);
+    const num = n - k;
+    const dt = t - beat.cdStart - k;
+    const sc = dt >= 0 ? popScale(dt, 0.2) : 1;
+    s += scaled(990, 430, sc, `<circle cx="990" cy="430" r="60" fill="#e2392f" stroke="#fff" stroke-width="7"/>` + txt(990, 456, String(num), 72, '#fff', {stroke:false}));
+  }
+  return s;
+}
+function ownerCard(card){
+  let s = `<rect x="60" y="420" width="960" height="${card.type==='word'?380:350}" rx="26" fill="#fffaf0" stroke="${INK}" stroke-width="5"/>`;
+  if (card.type === 'answer'){
+    s += txt(540, 505, '정답은 A!', 54, '#e0352b', {stroke:false});
+    s += txt(540, 610, TL.answerCard.text, 66, INK, {stroke:false, maxw:880});
+    s += txt(540, 690, TL.answerCard.pron, 38, '#555', {stroke:false, weight:700, maxw:880});
+  } else {
+    s += txt(540, 560, card.big, 100, INK, {stroke:false, maxw:880});
+    s += txt(540, 660, card.line1, 46, '#e0352b', {stroke:false, weight:800, maxw:880});
+    s += txt(540, 734, card.line2, 36, '#444', {stroke:false, weight:700, maxw:880});
+  }
+  return s;
+}
+function badge(b){
+  let s = `<rect x="60" y="530" width="960" height="104" rx="26" fill="#15181f" opacity=".94"/>`;
+  s += txt(540, 597, b.text, 44, b.ok ? '#8ef0a8' : '#ff8f80', {stroke:false, weight:800, maxw:900});
+  const icon = b.ok
+    ? `<path d="M508 462 L533 488 L576 436" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>`
+    : `<path d="M515 435 L565 485 M565 435 L515 485" stroke="#fff" stroke-width="17" stroke-linecap="round"/>`;
+  s += `<circle cx="540" cy="460" r="64" fill="${b.ok?'#2fa84f':'#e2392f'}" stroke="#fff" stroke-width="8"/>` + icon;
+  return s;
+}
+function subtitle(sub){
+  if (!sub) return '';
+  const lines = sub.main.split('\n');
+  let y = 1452 + 70, s = '';
+  for (const l of lines){ s += txt(540, y, l, 68, '#fff', {sw:14, maxw:1000}); y += 86; }
+  y -= 86;
+  if (sub.pron){ y += 66; s += txt(540, y, sub.pron, 46, '#ffd84d', {sw:11, maxw:1000}); }
+  if (sub.mean){ y += 56; s += txt(540, y, sub.mean, 38, '#cfe8ff', {sw:10, maxw:1000}); }
+  return s;
+}
+
+/* ---------- 프레임 ---------- */
+function mouth(beat, who, t, f){
+  const tk = beat.talk;
+  if (!tk || t < tk.start || t > tk.end) return 0;
+  const sp = tk.who === 'narrator' ? 'owl' : tk.who;
+  if (sp !== who) return 0;
+  const e = TL.env[f] || 0;
+  return e > 0.025 ? clamp(0.35 + e/0.12, 0.35, 1) : 0;
+}
+function prep(){
+  // 같은 요소가 이어지는 비트에서는 다시 튀어나오지 않게 등장 시각을 이어 붙임
+  let prev = {};
+  for (const b of TL.beats){
+    const keys = {
+      quiz: b.quiz ? 'q' : null,
+      card: b.card ? JSON.stringify(b.card) : null,
+      badge: b.badge ? JSON.stringify(b.badge) : null,
+      sub: b.sub ? JSON.stringify(b.sub) : null,
+      scene: b.scene,
+    };
+    b.appear = {};
+    for (const k in keys){
+      if (keys[k] && prev[k] && prev[k].key === keys[k]) b.appear[k] = prev[k].t;
+      else b.appear[k] = b.start;
+      prev[k] = {key: keys[k], t: b.appear[k]};
+    }
+  }
+}
+window.setTimeline = tl => { TL = tl; prep(); };
+window.renderAt = f => {
+  const t = f / TL.fps;
+  let beat = TL.beats.find(b => t >= b.start && t < b.end) || TL.beats[TL.beats.length-1];
+  const m = beat.mood || {};
+  const mo = w => mouth(beat, w, t, f);
+  let s = DEFS;
+  const sc = beat.scene;
+  if (sc === 'owl'){
+    s += bgMint();
+    s += place(540, 930, 480, 360, owl(m.owl || 'normal', mo('owl')));
+  } else {
+    s += bgDiner();
+    if (sc === 'wide' || sc === 'final'){
+      const pcx = sc === 'final' ? 700 : 760;
+      s += place(pcx, 650, 400, 420, penguin(m.penguin || 'normal', mo('penguin')));
+      s += counter(1190);
+      s += place(sc === 'final' ? 320 : 300, 880, 330, 400, cat(m.cat || 'normal', mo('cat')));
+      if (sc === 'final' && beat.owl){
+        const dt = t - beat.start;
+        const x = 1350 + (900 - 1350) * clamp(1 - Math.pow(1 - clamp(dt/0.4,0,1), 3), 0, 1);
+        s += place(x, 980, 320, 360, owl(m.owl || 'happy', mo('owl')));
+      }
+    } else if (sc === 'cat'){
+      s += place(540, 580, 860, 400, cat(m.cat || 'normal', mo('cat')));
+    } else if (sc === 'penguin'){
+      s += place(540, 620, 760, 420, penguin(m.penguin || 'normal', mo('penguin')));
+      s += counter(1480);
+    }
+  }
+  if (beat.quiz){
+    const k = popScale(t - beat.appear.quiz, 0.28);
+    s += scaled(540, 755, 0.6 + 0.4*k, quizCard(t, beat));
+  }
+  if (beat.card){
+    const k = popScale(t - beat.appear.card, 0.28);
+    s += scaled(540, 600, 0.6 + 0.4*k, ownerCard(beat.card));
+  }
+  if (beat.badge){
+    const k = popScale(t - beat.appear.badge, 0.28);
+    s += scaled(540, 530, 0.4 + 0.6*k, badge(beat.badge));
+  }
+  s += header();
+  if (beat.sub){
+    const k = popScale(t - beat.appear.sub, 0.18);
+    s += scaled(540, 1560, 0.85 + 0.15*k, subtitle(beat.sub));
+  }
+  const stage = document.getElementById('stage');
+  stage.innerHTML = s;
+  fitTexts(stage);
+};
+</script>
+</body></html>
